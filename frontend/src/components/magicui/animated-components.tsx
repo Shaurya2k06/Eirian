@@ -1,6 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
+import { useState } from "react"
 import type { ReactNode } from "react"
 
 interface AnimatedCardProps {
@@ -186,7 +187,7 @@ export function DotGrid({
   className = "",
   dotSize = 1,
   dotSpacing = 40,
-  dotColor = "#ffffff05",
+  dotColor = "#ffffff08",
   animated = true
 }: DotGridProps) {
   return (
@@ -195,11 +196,11 @@ export function DotGrid({
       style={{
         backgroundImage: `
           radial-gradient(circle, ${dotColor} ${dotSize}px, transparent ${dotSize}px),
-          linear-gradient(90deg, #ffffff02 1px, transparent 1px),
-          linear-gradient(180deg, #ffffff02 1px, transparent 1px)
+          linear-gradient(90deg, #ffffff04 1px, transparent 1px),
+          linear-gradient(180deg, #ffffff04 1px, transparent 1px)
         `,
         backgroundSize: `${dotSpacing}px ${dotSpacing}px, 20px 20px, 20px 20px`,
-        opacity: 0.4
+        opacity: 0.6
       }}
     />
   )
@@ -227,5 +228,109 @@ export function Shimmer({ children, className = "" }: ShimmerProps) {
       />
       {children}
     </div>
+  )
+}
+
+interface FloatingElementsProps {
+  className?: string
+  count?: number
+}
+
+export function FloatingElements({ className = "", count = 6 }: FloatingElementsProps) {
+  return (
+    <div className={`fixed inset-0 pointer-events-none z-0 ${className}`}>
+      {Array.from({ length: count }).map((_, i) => (
+        <motion.div
+          key={i}
+          className="absolute w-2 h-2 bg-white/20 rounded-full"
+          style={{
+            left: `${Math.random() * 100}%`,
+            top: `${Math.random() * 100}%`,
+          }}
+          animate={{
+            y: [0, -30, 0],
+            x: [0, Math.random() * 20 - 10, 0],
+            scale: [0.5, 1, 0.5],
+            opacity: [0.5, 1, 0.5],
+          }}
+          transition={{
+            duration: 4 + Math.random() * 2,
+            repeat: Infinity,
+            delay: i * 0.5,
+            ease: "easeInOut",
+          }}
+        />
+      ))}
+    </div>
+  )
+}
+
+interface PulseRingProps {
+  className?: string
+  size?: number
+  delay?: number
+}
+
+export function PulseRing({ className = "", size = 100, delay = 0 }: PulseRingProps) {
+  return (
+    <div className={`relative ${className}`} style={{ width: size, height: size }}>
+      {[0, 1, 2].map((i) => (
+        <motion.div
+          key={i}
+          className="absolute inset-0 border border-white/20 rounded-full"
+          initial={{ scale: 0, opacity: 1 }}
+          animate={{ scale: 2, opacity: 0 }}
+          transition={{
+            duration: 3,
+            repeat: Infinity,
+            delay: delay + i * 1,
+            ease: "easeOut",
+          }}
+        />
+      ))}
+    </div>
+  )
+}
+
+interface MagneticButtonProps {
+  children: ReactNode
+  className?: string
+  strength?: number
+}
+
+export function MagneticButton({ 
+  children, 
+  className = "", 
+  strength = 20 
+}: MagneticButtonProps) {
+  const [position, setPosition] = useState({ x: 0, y: 0 })
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    const rect = e.currentTarget.getBoundingClientRect()
+    const centerX = rect.left + rect.width / 2
+    const centerY = rect.top + rect.height / 2
+    const deltaX = (e.clientX - centerX) / rect.width
+    const deltaY = (e.clientY - centerY) / rect.height
+    
+    setPosition({
+      x: deltaX * strength,
+      y: deltaY * strength,
+    })
+  }
+
+  const handleMouseLeave = () => {
+    setPosition({ x: 0, y: 0 })
+  }
+
+  return (
+    <motion.div
+      className={className}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      animate={position}
+      transition={{ type: "spring", stiffness: 300, damping: 20 }}
+    >
+      {children}
+    </motion.div>
   )
 }
