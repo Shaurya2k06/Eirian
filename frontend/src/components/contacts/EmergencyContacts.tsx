@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { HiPlus, HiTrash, HiMail, HiPhone, HiUser, HiCheckCircle, HiClock, HiPencil, HiShieldCheck } from 'react-icons/hi'
 import { useAuth } from '@/contexts/AuthContext'
 import { supabase } from '@/lib/supabase'
 import { cn } from '@/lib/utils'
@@ -212,7 +211,7 @@ export function EmergencyContacts({ className }: EmergencyContactsProps) {
           <BorderBeam className="p-8" size={300} duration={4}>
             <div className="text-center space-y-4">
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-white/5 mb-4">
-                <HiShieldCheck className="h-8 w-8 text-white" />
+                <span className="h-8 w-8 text-white text-2xl">◇</span>
               </div>
               <h1 className="text-3xl font-bold text-white">
                 Emergency <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400">Contacts</span>
@@ -234,7 +233,7 @@ export function EmergencyContacts({ className }: EmergencyContactsProps) {
               onClick={() => setShowForm(!showForm)}
               className="bg-white text-black hover:bg-white/90 font-semibold py-3 px-8 rounded-lg transition-all duration-200 transform hover:scale-105"
             >
-              <HiPlus className="h-5 w-5 mr-2" />
+              <span className="text-lg mr-2">+</span>
               {showForm ? 'Cancel' : 'Add Guardian'}
             </Button>
           </Shimmer>
@@ -378,7 +377,7 @@ export function EmergencyContacts({ className }: EmergencyContactsProps) {
             <GlowCard className="p-12 text-center">
               <div className="space-y-6">
                 <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-white/5 mb-4">
-                  <HiUser className="h-10 w-10 text-white/60" />
+                  <span className="h-10 w-10 text-white/60 text-4xl flex items-center justify-center">◇</span>
                 </div>
                 <div>
                   <h3 className="text-xl font-semibold text-white mb-2">No Guardians Yet</h3>
@@ -391,7 +390,7 @@ export function EmergencyContacts({ className }: EmergencyContactsProps) {
                     onClick={() => setShowForm(true)}
                     className="bg-white text-black hover:bg-white/90 font-semibold py-3 px-8 rounded-lg"
                   >
-                    <HiPlus className="h-5 w-5 mr-2" />
+                    <span className="text-lg mr-2">+</span>
                     Add Your First Guardian
                   </Button>
                 </Shimmer>
@@ -408,7 +407,7 @@ export function EmergencyContacts({ className }: EmergencyContactsProps) {
                     <div className="flex items-start justify-between">
                       <div className="flex items-center space-x-3">
                         <div className="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center">
-                          <HiUser className="h-6 w-6 text-white" />
+                          <span className="h-6 w-6 text-white text-2xl flex items-center justify-center">◇</span>
                         </div>
                         <div>
                           <h4 className="font-semibold text-white text-lg">{contact.name}</h4>
@@ -420,12 +419,12 @@ export function EmergencyContacts({ className }: EmergencyContactsProps) {
                       <div className="flex items-center">
                         {contact.is_verified ? (
                           <div className="flex items-center text-green-400 bg-green-400/10 px-2 py-1 rounded-full">
-                            <HiCheckCircle className="h-4 w-4 mr-1" />
+                            <span className="mr-1">✓</span>
                             <span className="text-xs font-medium">Verified</span>
                           </div>
                         ) : (
                           <div className="flex items-center text-yellow-400 bg-yellow-400/10 px-2 py-1 rounded-full">
-                            <HiClock className="h-4 w-4 mr-1" />
+                            <span className="mr-1">◉</span>
                             <span className="text-xs font-medium">Pending</span>
                           </div>
                         )}
@@ -435,12 +434,12 @@ export function EmergencyContacts({ className }: EmergencyContactsProps) {
                     {/* Contact Details */}
                     <div className="space-y-2">
                       <div className="flex items-center text-white/70 text-sm">
-                        <HiMail className="h-4 w-4 mr-2 text-white/50" />
+                        <span className="mr-2 text-white/50">@</span>
                         <span className="truncate">{contact.email}</span>
                       </div>
                       {contact.phone && (
                         <div className="flex items-center text-white/70 text-sm">
-                          <HiPhone className="h-4 w-4 mr-2 text-white/50" />
+                          <span className="mr-2 text-white/50">◈</span>
                           <span>{contact.phone}</span>
                         </div>
                       )}
@@ -474,7 +473,7 @@ export function EmergencyContacts({ className }: EmergencyContactsProps) {
                         size="sm"
                         className="text-red-400 hover:text-red-300 hover:bg-red-400/10 p-2"
                       >
-                        <HiTrash className="h-4 w-4" />
+                        <span className="text-lg">×</span>
                       </Button>
                     </div>
                   </div>

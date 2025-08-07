@@ -5,7 +5,6 @@ import { z } from 'zod'
 import { useAuth } from '@/contexts/AuthContext'
 import { cn } from '@/lib/utils'
 import { FadeIn, SlideIn, GlowCard, BorderBeam, Shimmer } from '@/components/magicui/animated-components'
-import { HiMail, HiLockClosed, HiEye, HiEyeOff, HiShieldCheck, HiUserAdd } from 'react-icons/hi'
 import { Button } from '@/components/ui/button'
 
 const signInSchema = z.object({
@@ -94,9 +93,9 @@ export function AuthForm({ className }: AuthFormProps) {
               <div className="text-center space-y-4">
                 <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-white/5 mb-4">
                   {isSignUp ? (
-                    <HiUserAdd className="h-8 w-8 text-white" />
+                    <span className="h-8 w-8 text-white text-2xl">◇</span>
                   ) : (
-                    <HiShieldCheck className="h-8 w-8 text-white" />
+                    <span className="h-8 w-8 text-white text-2xl">◈</span>
                   )}
                 </div>
                 <h2 className="text-2xl font-bold text-white">
@@ -133,7 +132,7 @@ export function AuthForm({ className }: AuthFormProps) {
                       Email Address
                     </label>
                     <div className="relative">
-                      <HiMail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-white/40" />
+                      <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-white/40">@</span>
                       <input
                         {...(isSignUp ? signUpForm.register('email') : signInForm.register('email'))}
                         type="email"
@@ -157,7 +156,7 @@ export function AuthForm({ className }: AuthFormProps) {
                       Password
                     </label>
                     <div className="relative">
-                      <HiLockClosed className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-white/40" />
+                      <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-white/40">◉</span>
                       <input
                         {...(isSignUp ? signUpForm.register('password') : signInForm.register('password'))}
                         type={showPassword ? "text" : "password"}
@@ -170,7 +169,7 @@ export function AuthForm({ className }: AuthFormProps) {
                         onClick={() => setShowPassword(!showPassword)}
                         className="absolute right-3 top-1/2 transform -translate-y-1/2 text-white/40 hover:text-white/60"
                       >
-                        {showPassword ? <HiEyeOff className="h-5 w-5" /> : <HiEye className="h-5 w-5" />}
+                        {showPassword ? <span className="text-white/60">◎</span> : <span className="text-white/60">◉</span>}
                       </button>
                     </div>
                     {((isSignUp ? signUpForm.formState.errors.password : signInForm.formState.errors.password)) && (
@@ -189,7 +188,7 @@ export function AuthForm({ className }: AuthFormProps) {
                         Confirm Password
                       </label>
                       <div className="relative">
-                        <HiLockClosed className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-white/40" />
+                        <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-white/40">◉</span>
                         <input
                           {...signUpForm.register('confirmPassword')}
                           type={showConfirmPassword ? "text" : "password"}
@@ -202,7 +201,7 @@ export function AuthForm({ className }: AuthFormProps) {
                           onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                           className="absolute right-3 top-1/2 transform -translate-y-1/2 text-white/40 hover:text-white/60"
                         >
-                          {showConfirmPassword ? <HiEyeOff className="h-5 w-5" /> : <HiEye className="h-5 w-5" />}
+                          {showConfirmPassword ? <span className="text-white/60">◎</span> : <span className="text-white/60">◉</span>}
                         </button>
                       </div>
                       {signUpForm.formState.errors.confirmPassword && (

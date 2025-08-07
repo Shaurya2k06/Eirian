@@ -11,18 +11,7 @@ import { ConsentSystem } from '@/components/consent/ConsentSystem'
 import { WillList } from '@/components/will/WillList'
 import { UserSettings } from '@/components/settings/UserSettings'
 import { Button } from '@/components/ui/button'
-import { 
-  HiDocumentText, 
-  HiUsers, 
-  HiCog, 
-  HiLogout, 
-  HiMenu,
-  HiX,
-  HiHome,
-  HiArchive
-} from 'react-icons/hi'
-import { BiUserCheck } from 'react-icons/bi'
-import { AnimatedCard, FadeIn, GlowCard, BorderBeam } from '@/components/magicui/animated-components'
+import { AnimatedCard, FadeIn, GlowCard, BorderBeam, DotGrid } from '@/components/magicui/animated-components'
 import './App.css'
 
 
@@ -69,12 +58,12 @@ function AppContent() {
   }
 
   const sidebarItems = [
-    { id: 'dashboard', label: 'Dashboard', icon: HiHome },
-    { id: 'will-list', label: 'My Wills', icon: HiDocumentText },
-    { id: 'emergency-contacts', label: 'Contacts', icon: HiUsers },
-    { id: 'document-vault', label: 'Vault', icon: HiArchive },
-    { id: 'consent-system', label: 'Consent Logs', icon: BiUserCheck },
-    { id: 'settings', label: 'Settings', icon: HiCog },
+    { id: 'dashboard', label: 'Dashboard', symbol: '◈' },
+    { id: 'will-list', label: 'My Wills', symbol: '◐' },
+    { id: 'emergency-contacts', label: 'Contacts', symbol: '◇' },
+    { id: 'document-vault', label: 'Vault', symbol: '◉' },
+    { id: 'consent-system', label: 'Consent Logs', symbol: '◎' },
+    { id: 'settings', label: 'Settings', symbol: '◌' },
   ]
 
   if (loading) {
@@ -129,9 +118,11 @@ function AppContent() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background relative">
+      <DotGrid />
+      
       {/* Mobile Header */}
-      <div className="lg:hidden bg-card border-b border-border px-4 py-3 flex items-center justify-between">
+      <div className="lg:hidden bg-card border-b border-border px-4 py-3 flex items-center justify-between relative z-10">
         <div className="flex items-center space-x-3">
           <img src="/eirian_text.png" alt="Eirian" className="h-8 logo-glow" />
         </div>
@@ -141,14 +132,14 @@ function AppContent() {
           onClick={() => setSidebarOpen(!sidebarOpen)}
           className="hover:bg-accent/50 transition-all duration-200"
         >
-          {sidebarOpen ? <HiX className="h-5 w-5" /> : <HiMenu className="h-5 w-5" />}
+          {sidebarOpen ? <span className="text-lg">×</span> : <span className="text-lg">≡</span>}
         </Button>
       </div>
 
       <div className="flex">
         {/* Sidebar */}
         <div className={`
-          fixed lg:static inset-y-0 left-0 z-50 w-64 bg-card border-r border-border transform transition-transform duration-300 ease-in-out
+          fixed lg:static inset-y-0 left-0 z-50 w-64 bg-card/95 backdrop-blur-sm border-r border-border transform transition-transform duration-300 ease-in-out
           ${sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
         `}>
           <div className="p-6 border-b border-border hidden lg:block">
@@ -157,15 +148,15 @@ function AppContent() {
             </div>
           </div>
 
-          <nav className="p-4 space-y-2">
+          <nav className="p-4 space-y-1">
             {sidebarItems.map((item, index) => (
               <FadeIn key={item.id} delay={index * 0.1}>
                 <Button
                   variant={currentView === item.id ? "secondary" : "ghost"}
-                  className="w-full justify-start group hover:bg-accent/50 transition-all duration-200"
+                  className="w-full justify-start group hover:bg-accent/50 transition-all duration-200 font-light"
                   onClick={() => navigate(item.id as ViewType)}
                 >
-                  <item.icon className="h-4 w-4 mr-3 group-hover:scale-110 transition-transform" />
+                  <span className="text-lg mr-3 group-hover:scale-110 transition-transform font-normal">{item.symbol}</span>
                   {item.label}
                 </Button>
               </FadeIn>
@@ -174,18 +165,18 @@ function AppContent() {
 
           <div className="absolute bottom-4 left-4 right-4">
             <FadeIn delay={0.5}>
-              <GlowCard className="p-3 mb-3">
-                <p className="text-sm font-medium text-foreground">{user.email}</p>
-                <p className="text-xs text-muted-foreground">Premium Account</p>
+              <GlowCard className="p-4 mb-3">
+                <p className="text-sm font-light text-foreground font-mono">{user.email}</p>
+                <p className="text-xs text-muted-foreground uppercase tracking-wider">Production</p>
               </GlowCard>
             </FadeIn>
             <FadeIn delay={0.6}>
               <Button
                 variant="outline"
-                className="w-full group hover:bg-destructive hover:border-destructive transition-all duration-200"
+                className="w-full group hover:bg-destructive hover:border-destructive transition-all duration-200 font-light"
                 onClick={handleSignOut}
               >
-                <HiLogout className="h-4 w-4 mr-2" />
+                <span className="text-lg mr-2 group-hover:scale-110 transition-transform">→</span>
                 Sign Out
               </Button>
             </FadeIn>
@@ -201,8 +192,8 @@ function AppContent() {
         )}
 
         {/* Main Content */}
-        <div className="flex-1 lg:ml-0">
-          <main className="p-6 content-fade-in">
+        <div className="flex-1 lg:ml-0 relative z-10">
+          <main className="p-6 content-fade-in min-h-screen">
             <FadeIn>
               {currentView === 'dashboard' && (
                 <Dashboard onNavigate={navigate} />
@@ -214,7 +205,7 @@ function AppContent() {
                     <Button
                       variant="ghost"
                       onClick={() => navigate('dashboard')}
-                      className="mb-4 hover:scale-105 transition-transform"
+                      className="mb-4 hover:scale-105 transition-transform font-light"
                     >
                       ← Back to Dashboard
                     </Button>
