@@ -122,7 +122,7 @@ function AppContent() {
       <DotGrid />
       
       {/* Mobile Header */}
-      <div className="lg:hidden bg-card border-b border-border px-4 py-3 flex items-center justify-between relative z-10">
+      <div className="lg:hidden glass-border px-6 py-4 flex items-center justify-between relative z-10">
         <div className="flex items-center space-x-3">
           <img src="/eirian_text.png" alt="Eirian" className="h-8 logo-glow" />
         </div>
@@ -132,51 +132,51 @@ function AppContent() {
           onClick={() => setSidebarOpen(!sidebarOpen)}
           className="hover:bg-accent/50 transition-all duration-200"
         >
-          {sidebarOpen ? <span className="text-lg">×</span> : <span className="text-lg">≡</span>}
+          {sidebarOpen ? <span className="text-xl">×</span> : <span className="text-xl">≡</span>}
         </Button>
       </div>
 
       <div className="flex">
         {/* Sidebar */}
         <div className={`
-          fixed lg:static inset-y-0 left-0 z-50 w-64 bg-card/95 backdrop-blur-sm border-r border-border transform transition-transform duration-300 ease-in-out
+          fixed lg:static inset-y-0 left-0 z-50 w-72 glass-border backdrop-blur-xl transform transition-transform duration-300 ease-in-out
           ${sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
         `}>
-          <div className="p-6 border-b border-border hidden lg:block">
-            <div className="flex items-center space-x-3">
-              <img src="/eirian_text.png" alt="Eirian" className="h-8 logo-glow logo-hover" />
+          <div className="p-8 border-b border-border hidden lg:block">
+            <div className="flex items-center space-x-4">
+              <img src="/eirian_text.png" alt="Eirian" className="h-10 logo-glow logo-hover" />
             </div>
           </div>
 
-          <nav className="p-4 space-y-1">
+          <nav className="p-6 space-y-2">
             {sidebarItems.map((item, index) => (
               <FadeIn key={item.id} delay={index * 0.1}>
                 <Button
                   variant={currentView === item.id ? "secondary" : "ghost"}
-                  className="w-full justify-start group hover:bg-accent/50 transition-all duration-200 font-light"
+                  className="w-full justify-start group hover:bg-accent/50 transition-all duration-300 font-light text-base h-14"
                   onClick={() => navigate(item.id as ViewType)}
                 >
-                  <span className="text-lg mr-3 group-hover:scale-110 transition-transform font-normal">{item.symbol}</span>
+                  <span className="text-2xl mr-4 group-hover:scale-110 transition-transform font-normal">{item.symbol}</span>
                   {item.label}
                 </Button>
               </FadeIn>
             ))}
           </nav>
 
-          <div className="absolute bottom-4 left-4 right-4">
+          <div className="absolute bottom-6 left-6 right-6">
             <FadeIn delay={0.5}>
-              <GlowCard className="p-4 mb-3">
-                <p className="text-sm font-light text-foreground font-mono">{user.email}</p>
-                <p className="text-xs text-muted-foreground uppercase tracking-wider">Production</p>
+              <GlowCard className="p-6 mb-4">
+                <p className="text-sm font-light text-primary font-mono">{user.email}</p>
+                <p className="text-xs text-muted uppercase tracking-wider mt-1">Enterprise</p>
               </GlowCard>
             </FadeIn>
             <FadeIn delay={0.6}>
               <Button
                 variant="outline"
-                className="w-full group hover:bg-destructive hover:border-destructive transition-all duration-200 font-light"
+                className="w-full group hover:bg-destructive hover:border-destructive transition-all duration-300 font-light h-12"
                 onClick={handleSignOut}
               >
-                <span className="text-lg mr-2 group-hover:scale-110 transition-transform">→</span>
+                <span className="text-xl mr-3 group-hover:scale-110 transition-transform">→</span>
                 Sign Out
               </Button>
             </FadeIn>

@@ -118,21 +118,20 @@ export function GlowCard({
   return (
     <motion.div
       whileHover={{ 
-        scale: 1.01,
+        scale: 1.02,
         transition: { duration: 0.3 }
       }}
-      className={`relative overflow-hidden border border-white/10 bg-black/95 backdrop-blur-sm ${className}`}
-      style={{
-        boxShadow: `0 0 0 1px ${glowColor}10, 0 0 20px ${glowColor}05`
-      }}
+      className={`relative overflow-hidden rounded-lg glass-border card-hover ${className}`}
     >
       <motion.div
         className="absolute inset-0 opacity-0 transition-opacity duration-500 hover:opacity-100"
         style={{
-          background: `radial-gradient(circle at 50% 50%, ${glowColor}08, transparent 70%)`
+          background: `radial-gradient(circle at 50% 50%, ${glowColor}06, transparent 70%)`
         }}
       />
-      {children}
+      <div className="relative z-10">
+        {children}
+      </div>
     </motion.div>
   )
 }
@@ -148,14 +147,14 @@ export function BorderBeam({
   children, 
   className = "", 
   size = 300,
-  duration = 4 
+  duration = 6 
 }: BorderBeamProps) {
   return (
-    <div className={`relative overflow-hidden ${className}`}>
+    <div className={`relative overflow-hidden rounded-lg ${className}`}>
       <motion.div
         className="absolute inset-0"
         style={{
-          background: `conic-gradient(from 0deg, transparent 340deg, white 360deg, transparent)`,
+          background: `conic-gradient(from 0deg, transparent 330deg, #ffffff40 360deg, transparent)`,
           mask: `radial-gradient(${size}px circle at center, transparent 98%, black 100%)`,
           WebkitMask: `radial-gradient(${size}px circle at center, transparent 98%, black 100%)`,
         }}
@@ -168,7 +167,7 @@ export function BorderBeam({
           ease: "linear",
         }}
       />
-      <div className="relative z-10 border border-white/10 bg-black/95 backdrop-blur-sm">
+      <div className="relative z-10 rounded-lg glass-border">
         {children}
       </div>
     </div>
@@ -186,17 +185,21 @@ interface DotGridProps {
 export function DotGrid({ 
   className = "",
   dotSize = 1,
-  dotSpacing = 20,
-  dotColor = "#ffffff08",
+  dotSpacing = 40,
+  dotColor = "#ffffff05",
   animated = true
 }: DotGridProps) {
   return (
     <div 
       className={`fixed inset-0 z-0 ${animated ? 'animate-dots' : ''} ${className}`}
       style={{
-        backgroundImage: `radial-gradient(circle, ${dotColor} ${dotSize}px, transparent ${dotSize}px)`,
-        backgroundSize: `${dotSpacing}px ${dotSpacing}px`,
-        opacity: 0.3
+        backgroundImage: `
+          radial-gradient(circle, ${dotColor} ${dotSize}px, transparent ${dotSize}px),
+          linear-gradient(90deg, #ffffff02 1px, transparent 1px),
+          linear-gradient(180deg, #ffffff02 1px, transparent 1px)
+        `,
+        backgroundSize: `${dotSpacing}px ${dotSpacing}px, 20px 20px, 20px 20px`,
+        opacity: 0.4
       }}
     />
   )

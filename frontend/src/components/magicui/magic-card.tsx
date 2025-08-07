@@ -18,21 +18,18 @@ export function GlowCard({
   return (
     <motion.div
       whileHover={{ 
-        scale: 1.01,
+        scale: 1.02,
         transition: { duration: 0.3 }
       }}
       className={cn(
-        "relative overflow-hidden border border-white/10 bg-black/95 backdrop-blur-sm",
+        "relative overflow-hidden rounded-lg glass-border card-hover",
         className
       )}
-      style={{
-        boxShadow: `0 0 0 1px ${glowColor}10, 0 0 20px ${glowColor}05`
-      }}
     >
       <motion.div
         className="absolute inset-0 opacity-0 transition-opacity duration-500 hover:opacity-100"
         style={{
-          background: `radial-gradient(circle at 50% 50%, ${glowColor}08, transparent 70%)`
+          background: `radial-gradient(circle at 50% 50%, ${glowColor}06, transparent 70%)`
         }}
       />
       <div className="relative z-10">
@@ -54,14 +51,14 @@ export function MinimalCard({
   variant = "default"
 }: MinimalCardProps) {
   const variants = {
-    default: "bg-black/95 border-white/10",
+    default: "glass-border",
     ghost: "bg-transparent border-transparent",
-    outline: "bg-transparent border-white/20"
+    outline: "border border-border bg-transparent"
   }
 
   return (
     <div className={cn(
-      "border backdrop-blur-sm transition-all duration-300",
+      "rounded-lg backdrop-blur-sm transition-all duration-300 card-hover",
       variants[variant],
       className
     )}>
