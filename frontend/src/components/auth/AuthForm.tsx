@@ -4,7 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { useAuth } from '@/contexts/AuthContext'
 import { cn } from '@/lib/utils'
-import { FadeIn, SlideIn, GlowCard, BorderBeam, Shimmer } from '@/components/magicui/animated-components'
+import { FadeIn, } from '@/components/magicui/animated-components'
 import { Button } from '@/components/ui/button'
 
 const signInSchema = z.object({
@@ -75,33 +75,41 @@ export function AuthForm({ className }: AuthFormProps) {
   }
 
   return (
-    <div className={cn("min-h-screen bg-black flex items-center justify-center p-4", className)}>
-      {/* Background Effects */}
-      <div className="absolute inset-0 bg-gradient-to-br from-black via-gray-900 to-black opacity-90" />
-      <div className="absolute inset-0 opacity-10">
-        <div className="absolute inset-0" style={{
-          backgroundImage: `radial-gradient(circle at 25% 25%, rgba(255,255,255,0.1) 1px, transparent 1px)`,
-          backgroundSize: '40px 40px'
-        }} />
+    <div className={cn("min-h-screen bg-gradient-to-br from-zinc-950 via-black to-zinc-950 text-foreground overflow-hidden flex items-center justify-center p-4", className)} style={{background: '#0a0a0a'}}>
+
+      <div className="absolute inset-0" style={{background: '#0a0a0a'}}>
+        <div className="absolute inset-0 opacity-20">
+          <div className="absolute inset-0" style={{
+            backgroundImage: `radial-gradient(circle at 25% 25%, rgba(255,255,255,0.1) 1px, transparent 1px)`,
+            backgroundSize: '60px 60px'
+          }} />
+        </div>
+        
+
+        <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-white/5 rounded-full blur-3xl animate-pulse-subtle"></div>
+        <div className="absolute bottom-1/3 left-1/4 w-80 h-80 bg-white/3 rounded-full blur-3xl animate-pulse-subtle" style={{animationDelay: '3s'}}></div>
       </div>
 
       <div className="relative z-10 w-full max-w-md">
         <FadeIn>
-          <BorderBeam className="p-8" size={250} duration={5}>
-            <div className="space-y-8">
-              {/* Header */}
-              <div className="text-center space-y-4">
-                <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-white/5 mb-4">
+          <div className="p-8 bg-white/5 rounded-lg backdrop-blur-xl shadow-2xl relative overflow-hidden">
+
+            <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent"></div>
+            
+            <div className="space-y-6 relative z-10">
+
+              <div className="text-center space-y-3">
+                <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-white/10 mb-3 backdrop-blur-sm">
                   {isSignUp ? (
-                    <span className="h-8 w-8 text-white text-2xl">◇</span>
+                    <span className="h-6 w-6 text-white text-lg">◇</span>
                   ) : (
-                    <span className="h-8 w-8 text-white text-2xl">◈</span>
+                    <span className="h-6 w-6 text-white text-lg">◈</span>
                   )}
                 </div>
-                <h2 className="text-2xl font-bold text-white">
+                <h2 className="text-2xl font-bold text-white" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
                   {isSignUp ? 'Create Account' : 'Welcome Back'}
                 </h2>
-                <p className="text-white/60 text-sm">
+                <p className="text-white/60 text-sm" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
                   {isSignUp 
                     ? 'Secure your digital legacy today'
                     : 'Access your digital will platform'
@@ -109,26 +117,24 @@ export function AuthForm({ className }: AuthFormProps) {
                 </p>
               </div>
 
-              {/* Status Messages */}
               {message && (
                 <FadeIn delay={0.1}>
                   <div className={cn(
-                    "p-4 rounded-lg border text-center text-sm font-medium",
+                    "p-3 rounded-lg text-center text-xs font-medium backdrop-blur-sm",
                     message.includes('error') || message.includes('Invalid') 
-                      ? "bg-red-500/10 text-red-400 border-red-500/20"
-                      : "bg-green-500/10 text-green-400 border-green-500/20"
-                  )}>
+                      ? "bg-red-500/10 text-red-400"
+                      : "bg-green-500/10 text-green-400"
+                  )} style={{fontFamily: 'Space Grotesk, sans-serif'}}>
                     {message}
                   </div>
                 </FadeIn>
               )}
 
-              {/* Form */}
-              <form onSubmit={isSignUp ? signUpForm.handleSubmit(onSubmit) : signInForm.handleSubmit(onSubmit)} className="space-y-6">
-                {/* Email Field */}
+              <form onSubmit={isSignUp ? signUpForm.handleSubmit(onSubmit) : signInForm.handleSubmit(onSubmit)} className="space-y-4">
+
                 <FadeIn delay={0.2}>
-                  <div className="space-y-2">
-                    <label htmlFor="email" className="block text-sm font-medium text-white/90">
+                  <div className="space-y-1">
+                    <label htmlFor="email" className="block text-xs font-medium text-white/90" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
                       Email Address
                     </label>
                     <div className="relative">
@@ -137,22 +143,23 @@ export function AuthForm({ className }: AuthFormProps) {
                         {...(isSignUp ? signUpForm.register('email') : signInForm.register('email'))}
                         type="email"
                         id="email"
-                        className="w-full pl-10 pr-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-transparent transition-all duration-200"
+                        className="w-full pl-10 pr-4 py-2.5 bg-white/5 rounded-lg text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-white/30 transition-all duration-300 backdrop-blur-sm"
                         placeholder="your@email.com"
+                        style={{fontFamily: 'Space Grotesk, sans-serif'}}
                       />
                     </div>
                     {((isSignUp ? signUpForm.formState.errors.email : signInForm.formState.errors.email)) && (
-                      <p className="text-red-400 text-sm">
+                      <p className="text-red-400 text-xs" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
                         {(isSignUp ? signUpForm.formState.errors.email?.message : signInForm.formState.errors.email?.message)}
                       </p>
                     )}
                   </div>
                 </FadeIn>
 
-                {/* Password Field */}
+
                 <FadeIn delay={0.3}>
-                  <div className="space-y-2">
-                    <label htmlFor="password" className="block text-sm font-medium text-white/90">
+                  <div className="space-y-1">
+                    <label htmlFor="password" className="block text-xs font-medium text-white/90" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
                       Password
                     </label>
                     <div className="relative">
@@ -161,30 +168,31 @@ export function AuthForm({ className }: AuthFormProps) {
                         {...(isSignUp ? signUpForm.register('password') : signInForm.register('password'))}
                         type={showPassword ? "text" : "password"}
                         id="password"
-                        className="w-full pl-10 pr-12 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-transparent transition-all duration-200"
+                        className="w-full pl-10 pr-12 py-2.5 bg-white/5 rounded-lg text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-white/30 transition-all duration-300 backdrop-blur-sm"
                         placeholder="Enter your password"
+                        style={{fontFamily: 'Space Grotesk, sans-serif'}}
                       />
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
-                        className="absolute right-3 top-1/2 transform -translate-y-1/2 text-white/40 hover:text-white/60"
+                        className="absolute right-3 top-1/2 transform -translate-y-1/2 text-white/40 hover:text-white/60 transition-colors duration-200"
                       >
                         {showPassword ? <span className="text-white/60">◎</span> : <span className="text-white/60">◉</span>}
                       </button>
                     </div>
                     {((isSignUp ? signUpForm.formState.errors.password : signInForm.formState.errors.password)) && (
-                      <p className="text-red-400 text-sm">
+                      <p className="text-red-400 text-xs" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
                         {(isSignUp ? signUpForm.formState.errors.password?.message : signInForm.formState.errors.password?.message)}
                       </p>
                     )}
                   </div>
                 </FadeIn>
 
-                {/* Confirm Password Field (Sign Up Only) */}
+
                 {isSignUp && (
                   <FadeIn delay={0.4}>
-                    <div className="space-y-2">
-                      <label htmlFor="confirmPassword" className="block text-sm font-medium text-white/90">
+                    <div className="space-y-1">
+                      <label htmlFor="confirmPassword" className="block text-xs font-medium text-white/90" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
                         Confirm Password
                       </label>
                       <div className="relative">
@@ -193,52 +201,56 @@ export function AuthForm({ className }: AuthFormProps) {
                           {...signUpForm.register('confirmPassword')}
                           type={showConfirmPassword ? "text" : "password"}
                           id="confirmPassword"
-                          className="w-full pl-10 pr-12 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-transparent transition-all duration-200"
+                          className="w-full pl-10 pr-12 py-2.5 bg-white/5 rounded-lg text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-white/30 transition-all duration-300 backdrop-blur-sm"
                           placeholder="Confirm your password"
+                          style={{fontFamily: 'Space Grotesk, sans-serif'}}
                         />
                         <button
                           type="button"
                           onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                          className="absolute right-3 top-1/2 transform -translate-y-1/2 text-white/40 hover:text-white/60"
+                          className="absolute right-3 top-1/2 transform -translate-y-1/2 text-white/40 hover:text-white/60 transition-colors duration-200"
                         >
                           {showConfirmPassword ? <span className="text-white/60">◎</span> : <span className="text-white/60">◉</span>}
                         </button>
                       </div>
                       {signUpForm.formState.errors.confirmPassword && (
-                        <p className="text-red-400 text-sm">{signUpForm.formState.errors.confirmPassword.message}</p>
+                        <p className="text-red-400 text-xs" style={{fontFamily: 'Space Grotesk, sans-serif'}}>{signUpForm.formState.errors.confirmPassword.message}</p>
                       )}
                     </div>
                   </FadeIn>
                 )}
 
-                {/* Submit Button */}
                 <FadeIn delay={0.5}>
-                  <Shimmer>
-                    <Button
-                      type="submit"
-                      disabled={loading}
-                      className="w-full bg-white text-black hover:bg-white/90 font-semibold py-3 px-6 rounded-lg transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
-                    >
+                  <Button
+                    type="submit"
+                    disabled={loading}
+                    variant="outline"
+                    className="w-full !bg-gradient-to-r !from-zinc-800/90 !to-zinc-700/90 !text-white hover:!bg-gradient-to-r hover:!from-zinc-700/95 hover:!to-zinc-600/95 !backdrop-blur-xl hover:!scale-105 !transition-all !duration-500 relative overflow-hidden group !shadow-2xl hover:!shadow-white/20 font-bold py-2.5 px-6 rounded-lg !border-0"
+                  >
+                    <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-blue-400/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div className="absolute inset-0 animate-shimmer bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-0 group-hover:opacity-100"></div>
+                    <span className="relative z-10" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
                       {loading ? (
                         <div className="flex items-center justify-center">
-                          <div className="w-5 h-5 border-2 border-black/20 border-t-black rounded-full animate-spin mr-2"></div>
+                          <div className="w-4 h-4 border-2 border-white/20 border-t-white rounded-full animate-spin mr-2"></div>
                           Processing...
                         </div>
                       ) : (
                         isSignUp ? 'Create Account' : 'Sign In'
                       )}
-                    </Button>
-                  </Shimmer>
+                    </span>
+                  </Button>
                 </FadeIn>
               </form>
 
-              {/* Toggle Mode */}
+      
               <FadeIn delay={0.6}>
                 <div className="text-center">
                   <button
                     type="button"
                     onClick={toggleMode}
-                    className="text-white/60 hover:text-white transition-colors duration-200 text-sm"
+                    className="text-white/60 hover:text-white transition-colors  duration-300 text-xs hover:scale-105 transform"
+                    style={{fontFamily: 'Space Grotesk, sans-serif'}}
                   >
                     {isSignUp 
                       ? 'Already have an account? Sign in' 
@@ -248,7 +260,7 @@ export function AuthForm({ className }: AuthFormProps) {
                 </div>
               </FadeIn>
             </div>
-          </BorderBeam>
+          </div>
         </FadeIn>
       </div>
     </div>

@@ -11,7 +11,7 @@ import { ConsentSystem } from '@/components/consent/ConsentSystem'
 import { WillList } from '@/components/will/WillList'
 import { UserSettings } from '@/components/settings/UserSettings'
 import { Button } from '@/components/ui/button'
-import { AnimatedCard, FadeIn, GlowCard, BorderBeam, DotGrid, SlideIn, Shimmer, FloatingElements, MagneticButton } from '@/components/magicui/animated-components'
+import { FadeIn, SlideIn, MagneticButton } from '@/components/magicui/animated-components'
 import './App.css'
 
 
@@ -108,50 +108,26 @@ function AppContent() {
   if (!user) {
     if (currentView === 'auth') {
       return (
-        <div className="min-h-screen bg-background flex items-center justify-center p-4 relative overflow-hidden">
-          <DotGrid className="opacity-30" />
+        <div className="min-h-screen bg-gradient-to-br from-zinc-950 via-black to-zinc-950 text-foreground overflow-hidden flex items-center justify-center p-4 relative" style={{background: '#0a0a0a'}}>
+          {/* Background Effects - Same as Landing */}
+          <div className="absolute inset-0" style={{background: '#0a0a0a'}}>
+            <div className="absolute inset-0 opacity-20">
+              <div className="absolute inset-0" style={{
+                backgroundImage: `radial-gradient(circle at 25% 25%, rgba(255,255,255,0.1) 1px, transparent 1px)`,
+                backgroundSize: '60px 60px'
+              }} />
+            </div>
+            
+            {/* Animated orbs like landing page */}
+            <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-white/5 rounded-full blur-3xl animate-pulse-subtle"></div>
+            <div className="absolute bottom-1/3 left-1/4 w-80 h-80 bg-white/3 rounded-full blur-3xl animate-pulse-subtle" style={{animationDelay: '3s'}}></div>
+          </div>
+          
           <div className="w-full max-w-md relative z-10">
-            <FadeIn>
-              <BorderBeam className="mb-8" size={150} duration={4}>
-                <div className="text-center p-8 relative overflow-hidden">
-                  <div className="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent rounded-lg"></div>
-                  <SlideIn direction="left" delay={0.2}>
-                    <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary/5 mb-6 logo-glow relative">
-                      <div className="absolute inset-0 animate-pulse-subtle rounded-full bg-white/10"></div>
-                      <img src="/eirian.png" alt="Eirian Logo" className="h-16 w-16 logo-hover relative z-10" />
-                    </div>
-                  </SlideIn>
-                  <FadeIn delay={0.3}>
-                    <h1 className="text-4xl font-bold text-foreground mb-2 text-shimmer">Eirian</h1>
-                  </FadeIn>
-                  <FadeIn delay={0.4}>
-                    <p className="text-muted-foreground">Secure Digital Legacy Platform</p>
-                  </FadeIn>
-                </div>
-              </BorderBeam>
-            </FadeIn>
             <SlideIn direction="right" delay={0.5}>
-              <GlowCard className="p-6 relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-white/5 via-transparent to-white/5"></div>
-                <AnimatedCard delay={0.3}>
-                  <AuthForm />
-                </AnimatedCard>
-              </GlowCard>
+              <AuthForm/>
             </SlideIn>
-            <FadeIn delay={0.7}>
-              <div className="text-center mt-6">
-                <GlowCard className="inline-block p-0">
-                  <Button
-                    variant="ghost"
-                    onClick={() => setCurrentView('landing')}
-                    className="text-sm group relative overflow-hidden"
-                  >
-                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                    <span className="group-hover:translate-x-1 transition-transform duration-200">← Back to Homepage</span>
-                  </Button>
-                </GlowCard>
-              </div>
-            </FadeIn>
+
           </div>
         </div>
       )
@@ -163,36 +139,45 @@ function AppContent() {
   }
 
   return (
-    <div className="min-h-screen bg-background relative">
-      <DotGrid />
-      <FloatingElements count={8} />
+    <div className="min-h-screen bg-gradient-to-br from-zinc-950 via-black to-zinc-950 text-foreground overflow-hidden relative" style={{background: '#0a0a0a'}}>
+      {/* Background Effects - Same as Landing */}
+      <div className="absolute inset-0" style={{background: '#0a0a0a'}}>
+        <div className="absolute inset-0 opacity-20">
+          <div className="absolute inset-0" style={{
+            backgroundImage: `radial-gradient(circle at 25% 25%, rgba(255,255,255,0.1) 1px, transparent 1px)`,
+            backgroundSize: '60px 60px'
+          }} />
+        </div>
+        
+        {/* Animated orbs like landing page */}
+        <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-white/5 rounded-full blur-3xl animate-pulse-subtle"></div>
+        <div className="absolute bottom-1/3 left-1/4 w-80 h-80 bg-white/3 rounded-full blur-3xl animate-pulse-subtle" style={{animationDelay: '3s'}}></div>
+        <div className="absolute top-1/2 right-1/3 w-64 h-64 bg-white/4 rounded-full blur-2xl animate-pulse-subtle" style={{animationDelay: '6s'}}></div>
+      </div>
       
       {/* Mobile Header */}
       <FadeIn delay={0.1}>
-        <div className="lg:hidden glass-border px-6 py-4 flex items-center justify-between relative z-10 backdrop-blur-xl">
+        <div className="lg:hidden px-6 py-4 flex items-center justify-between relative z-10 backdrop-blur-xl bg-white/5 rounded-lg mx-4 mt-4">
           <SlideIn direction="left" delay={0.2}>
             <div className="flex items-center space-x-3">
               <div className="relative">
                 <div className="absolute inset-0 animate-pulse-subtle rounded-full bg-white/5"></div>
                 <img src="/eirian.png" alt="Eirian" className="h-8 logo-glow logo-hover relative z-10" />
               </div>
-              <span className="text-lg font-bold text-shimmer">Eirian</span>
+              <span className="text-lg font-bold" style={{fontFamily: 'Space Grotesk, sans-serif'}}>Eirian</span>
             </div>
           </SlideIn>
           <SlideIn direction="right" delay={0.3}>
-            <GlowCard className="p-0">
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={() => setSidebarOpen(!sidebarOpen)}
-                className="hover:bg-accent/50 transition-all duration-200 h-10 w-10 relative overflow-hidden group"
-              >
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                <span className="text-xl relative z-10 group-hover:scale-110 transition-transform duration-200">
-                  {sidebarOpen ? '×' : '≡'}
-                </span>
-              </Button>
-            </GlowCard>
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setSidebarOpen(!sidebarOpen)}
+              className="bg-white/10 hover:bg-white/20 backdrop-blur-sm transition-all duration-300 h-10 w-10 relative overflow-hidden group"
+            >
+              <span className="text-xl relative z-10 group-hover:scale-110 transition-transform duration-200">
+                {sidebarOpen ? '×' : '≡'}
+              </span>
+            </Button>
           </SlideIn>
         </div>
       </FadeIn>
@@ -200,45 +185,41 @@ function AppContent() {
       <div className="flex">
         {/* Sidebar */}
         <div className={`
-          fixed lg:static inset-y-0 left-0 z-50 w-72 glass-border backdrop-blur-xl transform transition-transform duration-300 ease-in-out
+          fixed lg:static inset-y-0 left-0 z-50 w-72 backdrop-blur-xl bg-white/5 rounded-lg m-4 transform transition-transform duration-300 ease-in-out
           ${sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
         `}>
           <FadeIn delay={0.1}>
-            <div className="p-8 border-b border-border hidden lg:block relative overflow-hidden">
-              <Shimmer className="absolute inset-0 opacity-30">
-                <div></div>
-              </Shimmer>
+            <div className="p-8 border-b border-white/20 hidden lg:block relative overflow-hidden">
               <div className="flex items-center space-x-4 relative z-10">
                 <div className="relative">
                   <div className="absolute inset-0 animate-pulse-subtle rounded-full bg-white/5"></div>
                   <img src="/eirian.png" alt="Eirian" className="h-10 logo-glow logo-hover relative z-10" />
                 </div>
                 <div className="flex flex-col">
-                  <h1 className="text-xl font-bold text-shimmer">Eirian</h1>
-                  <p className="text-xs text-muted-foreground font-mono">Digital Legacy</p>
+                  <h1 className="text-xl font-bold" style={{fontFamily: 'Space Grotesk, sans-serif'}}>Eirian</h1>
+                  <p className="text-xs text-white/60 font-mono" style={{fontFamily: 'Space Grotesk, sans-serif'}}>Digital Legacy</p>
                 </div>
               </div>
             </div>
           </FadeIn>
 
           <nav className="p-6 space-y-2 relative">
-            <div className="absolute inset-0 opacity-10">
-              <DotGrid dotSpacing={30} dotSize={0.5} />
-            </div>
             {sidebarItems.map((item, index) => (
               <FadeIn key={item.id} delay={index * 0.1 + 0.2}>
                 <div className="relative group">
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-lg"></div>
                   <MagneticButton strength={15}>
                     <Button
                       variant={currentView === item.id ? "secondary" : "ghost"}
-                      className={`w-full justify-start group hover:bg-accent/50 transition-all duration-300 font-light text-base h-14 relative overflow-hidden ${
-                        currentView === item.id ? 'bg-accent/30 shadow-lg animate-glow' : ''
+                      className={`w-full justify-start group bg-white/5 hover:bg-white/10 backdrop-blur-sm transition-all duration-300 font-bold text-base h-14 relative overflow-hidden rounded-lg ${
+                        currentView === item.id ? 'bg-white/15 shadow-2xl' : ''
                       }`}
                       onClick={() => navigate(item.id as ViewType)}
+                      style={{fontFamily: 'Space Grotesk, sans-serif'}}
                     >
+                      <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-blue-400/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                      <div className="absolute inset-0 animate-shimmer bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-0 group-hover:opacity-100"></div>
                       <div className="flex items-center relative z-10">
-                        <span className="text-2xl mr-4 group-hover:scale-110 group-hover:rotate-12 transition-all duration-300 font-normal inline-block">
+                        <span className="text-2xl mr-4 group-hover:scale-110 transition-all duration-300 font-normal inline-block">
                           {item.symbol}
                         </span>
                         <span className="group-hover:translate-x-1 transition-transform duration-300">
@@ -246,7 +227,7 @@ function AppContent() {
                         </span>
                       </div>
                       {currentView === item.id && (
-                        <div className="absolute left-0 top-0 w-1 h-full bg-gradient-to-b from-white/50 to-white/20 animate-pulse-subtle"></div>
+                        <div className="absolute left-0 top-0 w-1 h-full bg-gradient-to-b from-white/50 to-white/20"></div>
                       )}
                     </Button>
                   </MagneticButton>
@@ -257,12 +238,12 @@ function AppContent() {
 
           <div className="absolute bottom-6 left-6 right-6">
             <FadeIn delay={0.5}>
-              <GlowCard className="p-6 mb-4 relative overflow-hidden group">
+              <div className="p-6 mb-4 bg-white/5 rounded-lg backdrop-blur-sm relative overflow-hidden group">
                 <div className="absolute inset-0 bg-gradient-to-r from-white/5 via-white/10 to-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                 <div className="relative z-10">
-                  <p className="text-sm font-light text-primary font-mono group-hover:text-shimmer transition-all duration-300">{user.email}</p>
+                  <p className="text-sm font-medium text-white group-hover:text-white/90 transition-all duration-300" style={{fontFamily: 'Space Grotesk, sans-serif'}}>{user.email}</p>
                   <div className="flex items-center justify-between mt-2">
-                    <p className="text-xs text-muted uppercase tracking-wider">Enterprise</p>
+                    <p className="text-xs text-white/60 uppercase tracking-wider" style={{fontFamily: 'Space Grotesk, sans-serif'}}>Enterprise</p>
                     <div className="flex space-x-1">
                       <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
                       <div className="w-2 h-2 bg-green-500/50 rounded-full animate-pulse" style={{animationDelay: '0.5s'}}></div>
@@ -270,27 +251,27 @@ function AppContent() {
                     </div>
                   </div>
                 </div>
-              </GlowCard>
+              </div>
             </FadeIn>
             <FadeIn delay={0.6}>
-              <GlowCard className="p-0">
-                <Button
-                  variant="outline"
-                  className="w-full group hover:bg-destructive hover:border-destructive transition-all duration-300 font-light h-12 relative overflow-hidden"
-                  onClick={handleSignOut}
-                  disabled={isSigningOut}
-                >
-                  <div className="absolute inset-0 bg-gradient-to-r from-red-500/10 via-red-500/20 to-red-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                  <div className="flex items-center relative z-10">
-                    <span className="text-xl mr-3 group-hover:scale-110 group-hover:translate-x-1 transition-all duration-300">
-                      {isSigningOut ? '◊' : '→'}
-                    </span>
-                    <span className="group-hover:tracking-wider transition-all duration-300">
-                      {isSigningOut ? 'Signing Out...' : 'Sign Out'}
-                    </span>
-                  </div>
-                </Button>
-              </GlowCard>
+              <Button
+                variant="outline"
+                className="w-full group bg-gradient-to-r from-zinc-800/90 to-zinc-700/90 text-white hover:bg-gradient-to-r hover:from-zinc-700/95 hover:to-zinc-600/95 backdrop-blur-xl hover:scale-105 transition-all duration-500 relative overflow-hidden shadow-2xl hover:shadow-white/20 font-bold h-12 rounded-lg"
+                onClick={handleSignOut}
+                disabled={isSigningOut}
+                style={{fontFamily: 'Space Grotesk, sans-serif'}}
+              >
+                <div className="absolute inset-0 bg-gradient-to-r from-red-500/20 to-red-400/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div className="absolute inset-0 animate-shimmer bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-0 group-hover:opacity-100"></div>
+                <div className="flex items-center relative z-10">
+                  <span className="text-xl mr-3 group-hover:scale-110 group-hover:translate-x-1 transition-all duration-300">
+                    {isSigningOut ? '◊' : '→'}
+                  </span>
+                  <span className="group-hover:tracking-wider transition-all duration-300">
+                    {isSigningOut ? 'Signing Out...' : 'Sign Out'}
+                  </span>
+                </div>
+              </Button>
             </FadeIn>
           </div>
         </div>
@@ -305,11 +286,7 @@ function AppContent() {
 
         {/* Main Content */}
         <div className="flex-1 lg:ml-0 relative z-10">
-          <div className="absolute inset-0 overflow-hidden">
-            <div className="absolute top-20 right-20 w-32 h-32 bg-white/10 rounded-full blur-3xl animate-pulse-subtle float-animation"></div>
-            <div className="absolute bottom-40 left-10 w-24 h-24 bg-white/8 rounded-full blur-2xl animate-pulse-subtle float-animation" style={{animationDelay: '2s'}}></div>
-          </div>
-          <main className="p-6 content-fade-in min-h-screen relative z-10">
+          <main className="p-6 min-h-screen relative z-10">
             <FadeIn>
               {currentView === 'dashboard' && (
                 <SlideIn direction="right" delay={0.1}>
@@ -320,17 +297,17 @@ function AppContent() {
               {currentView === 'will-editor' && (
                 <div>
                   <FadeIn delay={0.1}>
-                    <div className="mb-6">
-                      <GlowCard className="inline-block p-0">
-                        <Button
-                          variant="ghost"
-                          onClick={() => navigate('dashboard')}
-                          className="mb-4 hover:scale-105 transition-transform font-light group relative overflow-hidden"
-                        >
-                          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                          <span className="group-hover:translate-x-1 transition-transform duration-200">← Back to Dashboard</span>
-                        </Button>
-                      </GlowCard>
+                    <div className="mb-8">
+                      <Button
+                        variant="ghost"
+                        onClick={() => navigate('dashboard')}
+                        className="bg-gradient-to-r from-zinc-800/90 to-zinc-700/90 text-white hover:bg-gradient-to-r hover:from-zinc-700/95 hover:to-zinc-600/95 backdrop-blur-xl hover:scale-105 transition-all duration-500 relative overflow-hidden group shadow-2xl hover:shadow-white/20 font-bold px-6 py-3 rounded-lg"
+                        style={{fontFamily: 'Space Grotesk, sans-serif'}}
+                      >
+                        <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-blue-400/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                        <div className="absolute inset-0 animate-shimmer bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-0 group-hover:opacity-100"></div>
+                        <span className="relative z-10">← Back to Dashboard</span>
+                      </Button>
                     </div>
                   </FadeIn>
                   <SlideIn direction="left" delay={0.2}>
