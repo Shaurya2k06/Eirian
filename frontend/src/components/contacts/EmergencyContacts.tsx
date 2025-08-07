@@ -5,8 +5,7 @@ import { z } from 'zod'
 import { useAuth } from '@/contexts/AuthContext'
 import { supabase } from '@/lib/supabase'
 import { cn } from '@/lib/utils'
-import { FadeIn, SlideIn, GlowCard, BorderBeam, Shimmer } from '@/components/magicui/animated-components'
-import { Button } from '@/components/ui/button'
+import { FadeIn, SlideIn, Shimmer, SparkleEffect, WaveEffect, OrbitingElements, MagneticButton, AnimatedCard, Typewriter } from '@/components/magicui/animated-components'
 
 const contactSchema = z.object({
   name: z.string().min(1, 'Name is required'),
@@ -204,41 +203,73 @@ export function EmergencyContacts({ className }: EmergencyContactsProps) {
   }
 
   return (
-    <div className={cn("max-w-6xl mx-auto space-y-8", className)}>
-      {/* Header Section */}
-      <FadeIn>
-        <div className="relative">
-          <BorderBeam className="p-8" size={300} duration={4}>
-            <div className="text-center space-y-4">
-              <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-white/5 mb-4">
-                <span className="h-8 w-8 text-white text-2xl">◇</span>
-              </div>
-              <h1 className="text-3xl font-bold text-white">
-                Emergency <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400">Contacts</span>
-              </h1>
-              <p className="text-white/60 max-w-2xl mx-auto leading-relaxed">
-                Your digital legacy guardians. These trusted contacts will receive your final messages
-                and important documents when the time comes.
-              </p>
-            </div>
-          </BorderBeam>
+    <div className={cn("min-h-screen bg-gradient-to-br from-zinc-950 via-black to-zinc-950 text-foreground overflow-hidden relative", className)} style={{background: '#0a0a0a'}}>
+      {/* Background Effects - Same as Landing */}
+      <div className="absolute inset-0" style={{background: '#0a0a0a'}}>
+        <div className="absolute inset-0 opacity-20">
+          <div className="absolute inset-0" style={{
+            backgroundImage: `radial-gradient(circle at 25% 25%, rgba(255,255,255,0.1) 1px, transparent 1px)`,
+            backgroundSize: '60px 60px'
+          }} />
         </div>
-      </FadeIn>
+        
+        {/* Animated orbs like landing page */}
+        <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-white/5 rounded-full blur-3xl animate-pulse-subtle"></div>
+        <div className="absolute bottom-1/3 left-1/4 w-80 h-80 bg-white/3 rounded-full blur-3xl animate-pulse-subtle" style={{animationDelay: '3s'}}></div>
+        <div className="absolute top-1/2 right-1/3 w-64 h-64 bg-white/4 rounded-full blur-2xl animate-pulse-subtle" style={{animationDelay: '6s'}}></div>
+      </div>
+
+      <div className="max-w-6xl mx-auto space-y-8 relative z-10 p-6">
+        {/* Header Section */}
+        <FadeIn>
+          <div className="text-center space-y-6 mb-20 relative">
+            <SparkleEffect count={15} />
+            <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-white/10 mb-6 backdrop-blur-sm">
+              <OrbitingElements radius={30} duration={10}>
+                <span className="h-10 w-10 text-white text-3xl">◇</span>
+              </OrbitingElements>
+            </div>
+            <h1 className="text-6xl md:text-7xl font-extralight mb-8 tracking-wide text-white relative z-10" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
+              <Shimmer>
+                <span>Emergency </span>
+                <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                  <Typewriter 
+                    text="Contacts"
+                    delay={1}
+                    speed={150}
+                  />
+                </span>
+              </Shimmer>
+            </h1>
+            <AnimatedCard delay={0.2}>
+              <p className="text-white/60 max-w-3xl mx-auto leading-relaxed text-xl" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
+                <Typewriter 
+                  text="Your digital legacy guardians. These trusted contacts will receive your final messages and important documents when the time comes."
+                  delay={2}
+                  speed={30}
+                />
+              </p>
+            </AnimatedCard>
+          </div>
+        </FadeIn>
 
       {/* Action Button */}
-      <FadeIn delay={0.2}>
+      <AnimatedCard delay={0.3}>
         <div className="flex justify-center">
-          <Shimmer>
-            <Button
+          <MagneticButton>
+            <button
               onClick={() => setShowForm(!showForm)}
-              className="bg-white text-black hover:bg-white/90 font-semibold py-3 px-8 rounded-lg transition-all duration-200 transform hover:scale-105"
+              className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-zinc-800 to-black text-white rounded-xl hover:from-zinc-700 hover:to-zinc-900 transition-all duration-300 backdrop-blur-sm border border-white/10 shadow-lg hover:shadow-white/10 text-lg transform hover:scale-105"
+              style={{fontFamily: 'Space Grotesk, sans-serif'}}
             >
-              <span className="text-lg mr-2">+</span>
-              {showForm ? 'Cancel' : 'Add Guardian'}
-            </Button>
-          </Shimmer>
+              <Shimmer>
+                <span className="text-xl">{showForm ? '✕' : '+'}</span>
+                {showForm ? 'Cancel' : 'Add Guardian'}
+              </Shimmer>
+            </button>
+          </MagneticButton>
         </div>
-      </FadeIn>
+      </AnimatedCard>
 
       {/* Status Messages */}
       {message && (
@@ -257,116 +288,132 @@ export function EmergencyContacts({ className }: EmergencyContactsProps) {
       {/* Add/Edit Form */}
       {showForm && (
         <SlideIn direction="right" delay={0.3}>
-          <GlowCard className="p-8" glowColor="#ffffff">
-            <div className="space-y-6">
+          <div className="p-8 bg-white/5 backdrop-blur-lg rounded-2xl relative overflow-hidden">
+            <WaveEffect />
+            <div className="space-y-6 relative z-10">
               <div className="text-center">
-                <h3 className="text-xl font-semibold text-white mb-2">
-                  {editingContact ? 'Update Guardian' : 'Add New Guardian'}
+                <h3 className="text-2xl font-light text-white mb-2" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
+                  <Shimmer>
+                    {editingContact ? 'Update Guardian' : 'Add New Guardian'}
+                  </Shimmer>
                 </h3>
-                <p className="text-white/60 text-sm">
-                  {editingContact ? 'Modify guardian details' : 'Someone you trust with your digital legacy'}
+                <p className="text-white/60 text-lg" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
+                  <Typewriter 
+                    text={editingContact ? 'Modify guardian details' : 'Someone you trust with your digital legacy'}
+                    delay={0.5}
+                    speed={30}
+                  />
                 </p>
               </div>
               
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <FadeIn delay={0.1}>
-                    <div className="space-y-2">
-                      <label htmlFor="name" className="block text-sm font-medium text-white/90">
+                  <AnimatedCard delay={0.1}>
+                    <div className="space-y-3">
+                      <label htmlFor="name" className="block text-sm font-medium text-white/90" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
                         Full Name *
                       </label>
                       <input
                         {...register('name')}
                         type="text"
                         id="name"
-                        className="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-transparent transition-all duration-200"
+                        className="w-full px-4 py-3 bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-white/20 focus:border-white/30 transition-all duration-300"
                         placeholder="John Doe"
+                        style={{fontFamily: 'Space Grotesk, sans-serif'}}
                       />
                       {errors.name && (
-                        <p className="text-red-400 text-sm">{errors.name.message}</p>
+                        <p className="text-red-400 text-sm" style={{fontFamily: 'Space Grotesk, sans-serif'}}>{errors.name.message}</p>
                       )}
                     </div>
-                  </FadeIn>
+                  </AnimatedCard>
 
-                  <FadeIn delay={0.2}>
-                    <div className="space-y-2">
-                      <label htmlFor="relationship" className="block text-sm font-medium text-white/90">
+                  <AnimatedCard delay={0.2}>
+                    <div className="space-y-3">
+                      <label htmlFor="relationship" className="block text-sm font-medium text-white/90" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
                         Relationship *
                       </label>
                       <input
                         {...register('relationship')}
                         type="text"
                         id="relationship"
-                        className="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-transparent transition-all duration-200"
+                        className="w-full px-4 py-3 bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-white/20 focus:border-white/30 transition-all duration-300"
                         placeholder="Spouse, Child, Friend, etc."
+                        style={{fontFamily: 'Space Grotesk, sans-serif'}}
                       />
                       {errors.relationship && (
-                        <p className="text-red-400 text-sm">{errors.relationship.message}</p>
+                        <p className="text-red-400 text-sm" style={{fontFamily: 'Space Grotesk, sans-serif'}}>{errors.relationship.message}</p>
                       )}
                     </div>
-                  </FadeIn>
+                  </AnimatedCard>
 
-                  <FadeIn delay={0.3}>
-                    <div className="space-y-2">
-                      <label htmlFor="email" className="block text-sm font-medium text-white/90">
+                  <AnimatedCard delay={0.3}>
+                    <div className="space-y-3">
+                      <label htmlFor="email" className="block text-sm font-medium text-white/90" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
                         Email Address *
                       </label>
                       <input
                         {...register('email')}
                         type="email"
                         id="email"
-                        className="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-transparent transition-all duration-200"
+                        className="w-full px-4 py-3 bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-white/20 focus:border-white/30 transition-all duration-300"
                         placeholder="john@example.com"
+                        style={{fontFamily: 'Space Grotesk, sans-serif'}}
                       />
                       {errors.email && (
-                        <p className="text-red-400 text-sm">{errors.email.message}</p>
+                        <p className="text-red-400 text-sm" style={{fontFamily: 'Space Grotesk, sans-serif'}}>{errors.email.message}</p>
                       )}
                     </div>
-                  </FadeIn>
+                  </AnimatedCard>
 
-                  <FadeIn delay={0.4}>
-                    <div className="space-y-2">
-                      <label htmlFor="phone" className="block text-sm font-medium text-white/90">
+                  <AnimatedCard delay={0.4}>
+                    <div className="space-y-3">
+                      <label htmlFor="phone" className="block text-sm font-medium text-white/90" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
                         Phone Number
                       </label>
                       <input
                         {...register('phone')}
                         type="tel"
                         id="phone"
-                        className="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-lg text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-transparent transition-all duration-200"
+                        className="w-full px-4 py-3 bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-white/20 focus:border-white/30 transition-all duration-300"
                         placeholder="+1 (555) 123-4567"
+                        style={{fontFamily: 'Space Grotesk, sans-serif'}}
                       />
                       {errors.phone && (
-                        <p className="text-red-400 text-sm">{errors.phone.message}</p>
+                        <p className="text-red-400 text-sm" style={{fontFamily: 'Space Grotesk, sans-serif'}}>{errors.phone.message}</p>
                       )}
                     </div>
-                  </FadeIn>
+                  </AnimatedCard>
                 </div>
 
-                <FadeIn delay={0.5}>
-                  <div className="flex justify-end space-x-4 pt-4">
-                    <Button
-                      type="button"
-                      onClick={resetForm}
-                      variant="outline"
-                      className="border-white/20 text-white/70 hover:bg-white/5 hover:text-white px-6 py-2"
-                    >
-                      Cancel
-                    </Button>
-                    <Shimmer>
-                      <Button
+                <AnimatedCard delay={0.5}>
+                  <div className="flex justify-end space-x-4 pt-6">
+                    <MagneticButton>
+                      <button
+                        type="button"
+                        onClick={resetForm}
+                        className="px-6 py-3 bg-white/5 backdrop-blur-sm border border-white/20 rounded-xl text-white/70 hover:bg-white/10 hover:text-white transition-all duration-300"
+                        style={{fontFamily: 'Space Grotesk, sans-serif'}}
+                      >
+                        Cancel
+                      </button>
+                    </MagneticButton>
+                    <MagneticButton>
+                      <button
                         type="submit"
                         disabled={saving}
-                        className="bg-white text-black hover:bg-white/90 font-semibold px-8 py-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="px-8 py-3 bg-gradient-to-r from-zinc-800 to-black text-white rounded-xl hover:from-zinc-700 hover:to-zinc-900 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 backdrop-blur-sm border border-white/10 shadow-lg hover:shadow-white/10"
+                        style={{fontFamily: 'Space Grotesk, sans-serif'}}
                       >
-                        {saving ? 'Saving...' : (editingContact ? 'Update Guardian' : 'Add Guardian')}
-                      </Button>
-                    </Shimmer>
+                        <Shimmer>
+                          {saving ? 'Saving...' : (editingContact ? 'Update Guardian' : 'Add Guardian')}
+                        </Shimmer>
+                      </button>
+                    </MagneticButton>
                   </div>
-                </FadeIn>
+                </AnimatedCard>
               </form>
             </div>
-          </GlowCard>
+          </div>
         </SlideIn>
       )}
 
@@ -374,72 +421,89 @@ export function EmergencyContacts({ className }: EmergencyContactsProps) {
       <div className="space-y-6">
         {contacts.length === 0 ? (
           <FadeIn delay={0.4}>
-            <GlowCard className="p-12 text-center">
-              <div className="space-y-6">
-                <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-white/5 mb-4">
-                  <span className="h-10 w-10 text-white/60 text-4xl flex items-center justify-center">◇</span>
+            <div className="p-12 text-center bg-white/5 backdrop-blur-lg rounded-2xl relative overflow-hidden">
+              <SparkleEffect count={8} />
+              <div className="space-y-6 relative z-10">
+                <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-white/5 mb-4 backdrop-blur-sm">
+                  <OrbitingElements radius={30} duration={12}>
+                    <span className="h-10 w-10 text-white/60 text-4xl flex items-center justify-center">◇</span>
+                  </OrbitingElements>
                 </div>
                 <div>
-                  <h3 className="text-xl font-semibold text-white mb-2">No Guardians Yet</h3>
-                  <p className="text-white/60 max-w-md mx-auto leading-relaxed">
-                    Start building your circle of trust. Add the people who matter most to handle your digital legacy.
+                  <h3 className="text-2xl font-light text-white mb-2" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
+                    <Shimmer>No Guardians Yet</Shimmer>
+                  </h3>
+                  <p className="text-white/60 max-w-md mx-auto leading-relaxed text-lg" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
+                    <Typewriter 
+                      text="Start building your circle of trust. Add the people who matter most to handle your digital legacy."
+                      delay={1}
+                      speed={20}
+                    />
                   </p>
                 </div>
-                <Shimmer>
-                  <Button
+                <MagneticButton>
+                  <button
                     onClick={() => setShowForm(true)}
-                    className="bg-white text-black hover:bg-white/90 font-semibold py-3 px-8 rounded-lg"
+                    className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-zinc-800 to-black text-white rounded-xl hover:from-zinc-700 hover:to-zinc-900 transition-all duration-300 backdrop-blur-sm border border-white/10 shadow-lg hover:shadow-white/10 text-lg"
+                    style={{fontFamily: 'Space Grotesk, sans-serif'}}
                   >
-                    <span className="text-lg mr-2">+</span>
+                    <span className="text-lg">+</span>
                     Add Your First Guardian
-                  </Button>
-                </Shimmer>
+                  </button>
+                </MagneticButton>
               </div>
-            </GlowCard>
+            </div>
           </FadeIn>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {contacts.map((contact, index) => (
               <FadeIn key={contact.id} delay={0.1 * index}>
-                <GlowCard className="p-6 hover:scale-[1.02] transition-transform duration-200">
-                  <div className="space-y-4">
+                <div className="p-6 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10 hover:border-white/20 hover:scale-[1.02] transition-all duration-300 relative overflow-hidden">
+                  <WaveEffect />
+                  <div className="space-y-4 relative z-10">
                     {/* Contact Header */}
                     <div className="flex items-start justify-between">
                       <div className="flex items-center space-x-3">
-                        <div className="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center">
-                          <span className="h-6 w-6 text-white text-2xl flex items-center justify-center">◇</span>
+                        <div className="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center backdrop-blur-sm">
+                          <OrbitingElements radius={20} duration={8}>
+                            <span className="h-6 w-6 text-white text-2xl flex items-center justify-center">◇</span>
+                          </OrbitingElements>
                         </div>
                         <div>
-                          <h4 className="font-semibold text-white text-lg">{contact.name}</h4>
-                          <p className="text-white/60 text-sm">{contact.relationship}</p>
+                          <h4 className="font-light text-white text-xl" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
+                            <Shimmer>{contact.name}</Shimmer>
+                          </h4>
+                          <p className="text-white/60 text-sm" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
+                            {contact.relationship}
+                          </p>
                         </div>
                       </div>
                       
                       {/* Verification Status */}
                       <div className="flex items-center">
                         {contact.is_verified ? (
-                          <div className="flex items-center text-green-400 bg-green-400/10 px-2 py-1 rounded-full">
+                          <div className="flex items-center text-green-400 bg-green-400/10 px-3 py-1 rounded-full backdrop-blur-sm">
                             <span className="mr-1">✓</span>
-                            <span className="text-xs font-medium">Verified</span>
+                            <span className="text-xs font-medium" style={{fontFamily: 'Space Grotesk, sans-serif'}}>Verified</span>
                           </div>
                         ) : (
-                          <div className="flex items-center text-yellow-400 bg-yellow-400/10 px-2 py-1 rounded-full">
+                          <div className="flex items-center text-yellow-400 bg-yellow-400/10 px-3 py-1 rounded-full backdrop-blur-sm">
                             <span className="mr-1">◉</span>
-                            <span className="text-xs font-medium">Pending</span>
+                            <span className="text-xs font-medium" style={{fontFamily: 'Space Grotesk, sans-serif'}}>Pending</span>
                           </div>
                         )}
                       </div>
                     </div>
 
                     {/* Contact Details */}
-                    <div className="space-y-2">
-                      <div className="flex items-center text-white/70 text-sm">
-                        <span className="mr-2 text-white/50">@</span>
+                    <div className="space-y-3">
+                      <div className="flex items-center text-white/70 text-sm" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
+                        <span className="mr-3 text-white/50">@</span>
                         <span className="truncate">{contact.email}</span>
                       </div>
                       {contact.phone && (
-                        <div className="flex items-center text-white/70 text-sm">
-                          <span className="mr-2 text-white/50">◈</span>
+                        <div className="flex items-center text-white/70 text-sm" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
+                          <span className="mr-3 text-white/50">◈</span>
                           <span>{contact.phone}</span>
                         </div>
                       )}
@@ -447,42 +511,46 @@ export function EmergencyContacts({ className }: EmergencyContactsProps) {
 
                     {/* Actions */}
                     <div className="flex items-center justify-between pt-4 border-t border-white/10">
-                      <div className="flex space-x-2">
+                      <div className="flex space-x-3">
                         {!contact.is_verified && (
-                          <Button
-                            onClick={() => sendVerificationEmail(contact.id)}
-                            variant="outline"
-                            size="sm"
-                            className="border-white/20 text-white/70 hover:bg-white/5 hover:text-white text-xs px-3 py-1"
-                          >
-                            Send Invite
-                          </Button>
+                          <MagneticButton>
+                            <button
+                              onClick={() => sendVerificationEmail(contact.id)}
+                              className="px-4 py-2 bg-white/5 backdrop-blur-sm border border-white/20 rounded-lg text-white/70 hover:bg-white/10 hover:text-white text-xs transition-all duration-300"
+                              style={{fontFamily: 'Space Grotesk, sans-serif'}}
+                            >
+                              Send Invite
+                            </button>
+                          </MagneticButton>
                         )}
-                        <Button
-                          onClick={() => editContact(contact)}
-                          variant="outline"
-                          size="sm"
-                          className="border-white/20 text-white/70 hover:bg-white/5 hover:text-white text-xs px-3 py-1"
-                        >
-                          Edit
-                        </Button>
+                        <MagneticButton>
+                          <button
+                            onClick={() => editContact(contact)}
+                            className="px-4 py-2 bg-white/5 backdrop-blur-sm border border-white/20 rounded-lg text-white/70 hover:bg-white/10 hover:text-white text-xs transition-all duration-300"
+                            style={{fontFamily: 'Space Grotesk, sans-serif'}}
+                          >
+                            Edit
+                          </button>
+                        </MagneticButton>
                       </div>
-                      <Button
-                        onClick={() => deleteContact(contact.id)}
-                        variant="ghost"
-                        size="sm"
-                        className="text-red-400 hover:text-red-300 hover:bg-red-400/10 p-2"
-                      >
-                        <span className="text-lg">×</span>
-                      </Button>
+                      <MagneticButton>
+                        <button
+                          onClick={() => deleteContact(contact.id)}
+                          className="px-3 py-2 text-red-400 hover:text-red-300 hover:bg-red-400/10 rounded-lg transition-all duration-300 text-xs"
+                          style={{fontFamily: 'Space Grotesk, sans-serif'}}
+                        >
+                          Delete
+                        </button>
+                      </MagneticButton>
                     </div>
                   </div>
-                </GlowCard>
+                </div>
               </FadeIn>
             ))}
           </div>
         )}
       </div>
+    </div>
     </div>
   )
 }
