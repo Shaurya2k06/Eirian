@@ -90,7 +90,23 @@ export function AuthProvider({ children }: AuthProviderProps) {
   }
 
   const signOut = async () => {
-    await supabase.auth.signOut()
+    try {
+      console.log('Attempting to sign out...')
+      const { error } = await supabase.auth.signOut()
+      if (error) {
+        console.error('Supabase signOut error:', error)
+        throw error
+      }
+      console.log('Successfully signed out from Supabase')
+      // Clear local state immediately
+      setUser(null)
+      setSession(null)
+    } catch (error) {
+      console.error('Error during sign out:', error)
+      // Force clear local state even if Supabase call fails
+      setUser(null)
+      setSession(null)
+    }
   }
 
   const resetPassword = async (email: string) => {

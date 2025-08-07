@@ -37,14 +37,20 @@ function AppContent() {
   const [currentView, setCurrentView] = useState<ViewType>('landing')
   const [navigationData, setNavigationData] = useState<NavigationData>({})
   const [sidebarOpen, setSidebarOpen] = useState(false)
+  const [isSigningOut, setIsSigningOut] = useState(false)
 
   useEffect(() => {
+    console.log('User state changed:', user ? 'logged in' : 'logged out')
+    console.log('Current view:', currentView)
+    
     if (user && currentView === 'landing') {
+      console.log('User logged in, navigating to dashboard')
       setCurrentView('dashboard')
     } else if (!user && currentView !== 'landing' && currentView !== 'auth') {
+      console.log('User logged out, navigating to landing page')
       setCurrentView('landing')
     }
-  }, [user])
+  }, [user, currentView])
 
   const navigate = (view: ViewType, data?: NavigationData) => {
     setCurrentView(view)
@@ -53,8 +59,30 @@ function AppContent() {
   }
 
   const handleSignOut = async () => {
-    await signOut()
-    setCurrentView('landing')
+    try {
+      console.log('Signing out...')
+      setIsSigningOut(true)
+      
+      // Try Supabase signOut first
+      await signOut()
+      console.log('Supabase sign out successful')
+      
+      // Force navigate to landing page
+      console.log('Forcing navigation to landing page')
+      setCurrentView('landing')
+      
+      // Also close sidebar if open
+      setSidebarOpen(false)
+      
+    } catch (error) {
+      console.error('Error signing out:', error)
+      // Even if Supabase fails, force logout locally
+      console.log('Forcing local logout due to error')
+      setCurrentView('landing')
+      setSidebarOpen(false)
+    } finally {
+      setIsSigningOut(false)
+    }
   }
 
   const sidebarItems = [
@@ -250,11 +278,16 @@ function AppContent() {
                   variant="outline"
                   className="w-full group hover:bg-destructive hover:border-destructive transition-all duration-300 font-light h-12 relative overflow-hidden"
                   onClick={handleSignOut}
+                  disabled={isSigningOut}
                 >
                   <div className="absolute inset-0 bg-gradient-to-r from-red-500/10 via-red-500/20 to-red-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                   <div className="flex items-center relative z-10">
-                    <span className="text-xl mr-3 group-hover:scale-110 group-hover:translate-x-1 transition-all duration-300">→</span>
-                    <span className="group-hover:tracking-wider transition-all duration-300">Sign Out</span>
+                    <span className="text-xl mr-3 group-hover:scale-110 group-hover:translate-x-1 transition-all duration-300">
+                      {isSigningOut ? '◊' : '→'}
+                    </span>
+                    <span className="group-hover:tracking-wider transition-all duration-300">
+                      {isSigningOut ? 'Signing Out...' : 'Sign Out'}
+                    </span>
                   </div>
                 </Button>
               </GlowCard>
@@ -273,8 +306,8 @@ function AppContent() {
         {/* Main Content */}
         <div className="flex-1 lg:ml-0 relative z-10">
           <div className="absolute inset-0 overflow-hidden">
-            <div className="absolute top-20 right-20 w-32 h-32 bg-white/5 rounded-full blur-3xl animate-pulse-subtle float-animation"></div>
-            <div className="absolute bottom-40 left-10 w-24 h-24 bg-white/3 rounded-full blur-2xl animate-pulse-subtle float-animation" style={{animationDelay: '2s'}}></div>
+            <div className="absolute top-20 right-20 w-32 h-32 bg-white/10 rounded-full blur-3xl animate-pulse-subtle float-animation"></div>
+            <div className="absolute bottom-40 left-10 w-24 h-24 bg-white/8 rounded-full blur-2xl animate-pulse-subtle float-animation" style={{animationDelay: '2s'}}></div>
           </div>
           <main className="p-6 content-fade-in min-h-screen relative z-10">
             <FadeIn>

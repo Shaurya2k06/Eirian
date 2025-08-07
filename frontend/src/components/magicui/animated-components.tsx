@@ -1,7 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import type { ReactNode } from "react"
 
 interface AnimatedCardProps {
@@ -332,5 +332,175 @@ export function MagneticButton({
     >
       {children}
     </motion.div>
+  )
+}
+
+interface OrbitingElementsProps {
+  className?: string
+  radius?: number
+  duration?: number
+  children?: ReactNode
+}
+
+export function OrbitingElements({ 
+  className = "", 
+  radius = 100, 
+  duration = 10,
+  children 
+}: OrbitingElementsProps) {
+  return (
+    <div className={`relative ${className}`}>
+      {children}
+      {[0, 1, 2].map((i) => (
+        <motion.div
+          key={i}
+          className="absolute w-2 h-2 bg-white/30 rounded-full"
+          style={{
+            width: 8,
+            height: 8,
+            left: `calc(50% + ${radius}px)`,
+            top: `50%`,
+            marginLeft: -4,
+            marginTop: -4,
+          }}
+          animate={{
+            rotate: 360,
+          }}
+          transition={{
+            duration: duration + i * 2,
+            repeat: Infinity,
+            ease: "linear",
+            delay: i * 2,
+          }}
+        />
+      ))}
+    </div>
+  )
+}
+
+interface SparkleEffectProps {
+  className?: string
+  count?: number
+}
+
+export function SparkleEffect({ className = "", count = 8 }: SparkleEffectProps) {
+  return (
+    <div className={`absolute inset-0 pointer-events-none ${className}`}>
+      {Array.from({ length: count }).map((_, i) => (
+        <motion.div
+          key={i}
+          className="absolute w-1 h-1 bg-white rounded-full"
+          style={{
+            left: `${Math.random() * 100}%`,
+            top: `${Math.random() * 100}%`,
+          }}
+          animate={{
+            scale: [0, 1, 0],
+            opacity: [0, 1, 0],
+            rotate: [0, 180, 360],
+          }}
+          transition={{
+            duration: 2 + Math.random() * 2,
+            repeat: Infinity,
+            delay: i * 0.3,
+            ease: "easeInOut",
+          }}
+        />
+      ))}
+    </div>
+  )
+}
+
+interface WaveEffectProps {
+  className?: string
+}
+
+export function WaveEffect({ className = "" }: WaveEffectProps) {
+  return (
+    <div className={`absolute inset-0 overflow-hidden ${className}`}>
+      {[0, 1, 2].map((i) => (
+        <motion.div
+          key={i}
+          className="absolute inset-0 border border-white/10 rounded-full"
+          initial={{ scale: 0, opacity: 1 }}
+          animate={{ scale: 3, opacity: 0 }}
+          transition={{
+            duration: 4,
+            repeat: Infinity,
+            delay: i * 1.5,
+            ease: "easeOut",
+          }}
+        />
+      ))}
+    </div>
+  )
+}
+
+interface TypewriterProps {
+  text: string
+  delay?: number
+  speed?: number
+  className?: string
+}
+
+export function Typewriter({ 
+  text, 
+  delay = 0, 
+  speed = 50, 
+  className = "" 
+}: TypewriterProps) {
+  const [displayText, setDisplayText] = useState("")
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      let currentIndex = 0
+      const interval = setInterval(() => {
+        if (currentIndex <= text.length) {
+          setDisplayText(text.slice(0, currentIndex))
+          currentIndex++
+        } else {
+          clearInterval(interval)
+        }
+      }, speed)
+      return () => clearInterval(interval)
+    }, delay * 1000)
+
+    return () => clearTimeout(timer)
+  }, [text, delay, speed])
+
+  return <span className={className}>{displayText}</span>
+}
+
+interface GradientBorderProps {
+  children: ReactNode
+  className?: string
+  animate?: boolean
+}
+
+export function GradientBorder({ 
+  children, 
+  className = "",
+  animate = true 
+}: GradientBorderProps) {
+  return (
+    <div className={`relative ${className}`}>
+      <motion.div
+        className="absolute inset-0 bg-gradient-to-r from-blue-500/50 via-purple-500/50 to-cyan-500/50 rounded-lg blur-sm"
+        animate={animate ? {
+          backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
+        } : {}}
+        transition={{
+          duration: 3,
+          repeat: Infinity,
+          ease: "linear",
+        }}
+        style={{
+          backgroundSize: "200% 200%",
+        }}
+      />
+      <div className="relative bg-black rounded-lg">
+        {children}
+      </div>
+    </div>
   )
 }

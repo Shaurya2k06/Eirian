@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
 
 /* Sophisticated Minimal Black & White Theme */
 :root {
@@ -33,12 +34,69 @@
 body {
   background: linear-gradient(135deg, #0a0a0a 0%, #141414 100%);
   color: var(--foreground);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-weight: 400;
   line-height: 1.6;
   overflow-x: hidden;
+  overflow-y: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  position: relative;
+}
+
+html {
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* Prevent white overflow at top */
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  background: #0a0a0a;
+  min-height: 100vh;
+}
+
+/* Ensure all text is readable */
+h1, h2, h3, h4, h5, h6 {
+  color: #ffffff;
+  font-weight: 600;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+/* Animated Logo Font */
+.logo-font {
+  font-family: 'Orbitron', monospace;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  background: linear-gradient(45deg, #ffffff, #cccccc, #ffffff, #999999);
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: logoGradient 4s ease-in-out infinite;
+}
+
+@keyframes logoGradient {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+p, span, div {
+  color: #ffffff;
+}
+
+.text-sm {
+  color: #cccccc;
+}
+
+.text-xs {
+  color: #cccccc;
 }
 
 #root {
@@ -230,8 +288,9 @@ body {
 .btn-minimal {
   background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
   color: #000000;
-  border: 1px solid #ffffff;
+  border: none;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-weight: 500;
 }
 
 .btn-minimal:hover {
@@ -241,14 +300,16 @@ body {
 }
 
 .btn-outline {
-  background: transparent;
+  background: rgba(255, 255, 255, 0.05);
   color: #ffffff;
-  border: 1px solid #404040;
+  border: 1px solid #444444;
+  font-weight: 500;
 }
 
 .btn-outline:hover {
-  background: #ffffff05;
-  border-color: #525252;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #666666;
+  color: #ffffff;
 }
 
 /* Text styles */
@@ -291,16 +352,16 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a0a0a;
+  background: #1a1a1a;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2a2a2a;
+  background: #555555;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3a3a3a;
+  background: #777777;
 }
 
 /* Animation enhancements */
@@ -513,6 +574,65 @@ body {
   50% {
     transform: scale(1.05);
     opacity: 1;
+  }
+}
+
+/* Sliding background animations for landing page */
+@keyframes slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes slide-vertical {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+/* Enhanced gradient text animation */
+.animate-text-shimmer {
+  background: linear-gradient(90deg, #ffffff 0%, #60a5fa 25%, #a78bfa 50%, #60a5fa 75%, #ffffff 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: text-shimmer-enhanced 3s ease-in-out infinite;
+}
+
+@keyframes text-shimmer-enhanced {
+  0% {
+    background-position: -200% 0;
+  }
+  50% {
+    background-position: 0% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Pulsing ring animation */
+.pulse-ring {
+  animation: pulse-ring 2s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.33);
+  }
+  40%, 50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.2);
   }
 }
 
