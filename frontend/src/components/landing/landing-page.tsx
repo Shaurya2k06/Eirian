@@ -1,7 +1,7 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
-import { FadeIn, SlideIn, DotGrid, Shimmer, FloatingElements, MagneticButton, OrbitingElements, SparkleEffect, WaveEffect, Typewriter, GradientBorder, AnimatedCard, PulseRing } from "@/components/magicui/animated-components"
+import { FadeIn, SlideIn, DotGrid, Shimmer, FloatingElements, MagneticButton, OrbitingElements, SparkleEffect, WaveEffect, Typewriter,  AnimatedCard,  } from "@/components/magicui/animated-components"
 
 interface LandingPageProps {
   onGetStarted: () => void
