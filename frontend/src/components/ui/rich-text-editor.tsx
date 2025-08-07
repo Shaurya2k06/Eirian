@@ -1,6 +1,6 @@
 import { Textarea } from '@/components/ui/textarea'
 import { Button } from '@/components/ui/button'
-import { Bold, Italic, List } from 'lucide-react'
+import { HiCode as Bold, HiCode as Italic, HiViewList as List } from 'react-icons/hi'
 import { cn } from '@/lib/utils'
 
 interface RichTextEditorProps {

@@ -4,15 +4,15 @@ import { supabase } from '@/lib/supabase'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { 
-  User, 
-  Shield, 
-  Clock, 
-  Key, 
-  Bell, 
-  Trash2,
-  Save,
-  AlertTriangle
-} from 'lucide-react'
+  HiUser, 
+  HiShieldCheck, 
+  HiClock, 
+  HiKey, 
+  HiBell, 
+  HiTrash,
+  HiSave,
+  HiExclamationCircle
+} from 'react-icons/hi'
 import { FadeIn } from '@/components/magicui/animated-components'
 import { cn } from '@/lib/utils'
 
@@ -176,10 +176,10 @@ export function UserSettings() {
   }
 
   const tabs = [
-    { id: 'profile', label: 'Profile', icon: User },
-    { id: 'security', label: 'Security', icon: Shield },
-    { id: 'emergency', label: 'Emergency', icon: Clock },
-    { id: 'notifications', label: 'Notifications', icon: Bell },
+    { id: 'profile', label: 'Profile', icon: HiUser },
+    { id: 'security', label: 'Security', icon: HiShieldCheck },
+    { id: 'emergency', label: 'Emergency', icon: HiClock },
+    { id: 'notifications', label: 'Notifications', icon: HiBell },
   ]
 
   return (
@@ -272,7 +272,7 @@ export function UserSettings() {
                     disabled={saving}
                     className="mt-4"
                   >
-                    <Save className="h-4 w-4 mr-2" />
+                    <HiSave className="h-4 w-4 mr-2" />
                     {saving ? 'Saving...' : 'Save Changes'}
                   </Button>
                 </div>
@@ -326,7 +326,7 @@ export function UserSettings() {
                     disabled={saving || !newPassword || newPassword !== confirmPassword}
                     className="mt-4"
                   >
-                    <Key className="h-4 w-4 mr-2" />
+                    <HiKey className="h-4 w-4 mr-2" />
                     Update Password
                   </Button>
                 </div>
@@ -401,7 +401,7 @@ export function UserSettings() {
           {/* Danger Zone */}
           <div className="mt-12 pt-6 border-t border-destructive/20">
             <h3 className="text-lg font-medium text-destructive mb-4 flex items-center">
-              <AlertTriangle className="h-5 w-5 mr-2" />
+              <HiExclamationCircle className="h-5 w-5 mr-2" />
               Danger Zone
             </h3>
             <div className="bg-destructive/5 border border-destructive/20 rounded-lg p-4">
@@ -412,7 +412,7 @@ export function UserSettings() {
                 variant="destructive"
                 onClick={deleteAccount}
               >
-                <Trash2 className="h-4 w-4 mr-2" />
+                <HiTrash className="h-4 w-4 mr-2" />
                 Delete Account
               </Button>
             </div>

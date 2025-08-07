@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { useAuth } from '@/contexts/AuthContext'
 import { supabase } from '@/lib/supabase'
 import { Button } from '@/components/ui/button'
-import { FileText, Eye, Edit, Trash2, Plus, Calendar } from 'lucide-react'
+import { HiDocumentText, HiEye, HiPencil, HiTrash, HiPlus, HiCalendar } from 'react-icons/hi'
 import { FadeIn } from '@/components/magicui/animated-components'
 import { format } from 'date-fns'
 import { cn } from '@/lib/utils'
@@ -113,7 +113,7 @@ export function WillList({ onEditWill }: WillListProps) {
             onClick={() => onEditWill('')}
             className="bg-primary text-primary-foreground"
           >
-            <Plus className="h-4 w-4 mr-2" />
+            <HiPlus className="h-4 w-4 mr-2" />
             Create New Will
           </Button>
         </div>
@@ -132,7 +132,7 @@ export function WillList({ onEditWill }: WillListProps) {
         {wills.length === 0 ? (
           <FadeIn>
             <div className="text-center py-12">
-              <FileText className="h-16 w-16 text-muted-foreground mx-auto mb-4" />
+              <HiDocumentText className="h-16 w-16 text-muted-foreground mx-auto mb-4" />
               <h3 className="text-lg font-medium text-foreground mb-2">No wills created yet</h3>
               <p className="text-muted-foreground mb-6">
                 Start building your digital legacy by creating your first will
@@ -141,7 +141,7 @@ export function WillList({ onEditWill }: WillListProps) {
                 onClick={() => onEditWill('')}
                 className="bg-primary text-primary-foreground"
               >
-                <Plus className="h-4 w-4 mr-2" />
+                <HiPlus className="h-4 w-4 mr-2" />
                 Create Your First Will
               </Button>
             </div>
@@ -158,12 +158,12 @@ export function WillList({ onEditWill }: WillListProps) {
                       </h3>
                       <div className="flex items-center space-x-4 mt-2 text-sm text-muted-foreground">
                         <div className="flex items-center">
-                          <Calendar className="h-3 w-3 mr-1" />
+                          <HiCalendar className="h-3 w-3 mr-1" />
                           {format(new Date(will.updated_at), 'MMM d, yyyy')}
                         </div>
                         {will.is_encrypted && (
                           <div className="flex items-center text-primary">
-                            <FileText className="h-3 w-3 mr-1" />
+                            <HiDocumentText className="h-3 w-3 mr-1" />
                             Encrypted
                           </div>
                         )}
@@ -175,14 +175,14 @@ export function WillList({ onEditWill }: WillListProps) {
                         size="sm"
                         onClick={() => onEditWill(will.id)}
                       >
-                        <Eye className="h-4 w-4" />
+                        <HiEye className="h-4 w-4" />
                       </Button>
                       <Button
                         variant="ghost"
                         size="sm"
                         onClick={() => onEditWill(will.id)}
                       >
-                        <Edit className="h-4 w-4" />
+                        <HiPencil className="h-4 w-4" />
                       </Button>
                       <Button
                         variant="ghost"
@@ -190,7 +190,7 @@ export function WillList({ onEditWill }: WillListProps) {
                         onClick={() => deleteWill(will.id)}
                         className="text-destructive hover:text-destructive"
                       >
-                        <Trash2 className="h-4 w-4" />
+                        <HiTrash className="h-4 w-4" />
                       </Button>
                     </div>
                   </div>

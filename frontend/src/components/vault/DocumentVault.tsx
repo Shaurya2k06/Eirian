@@ -2,8 +2,8 @@ import { useState, useEffect } from 'react'
 import { useAuth } from '@/contexts/AuthContext'
 import { supabase } from '@/lib/supabase'
 import { Button } from '@/components/ui/button'
-import { Upload, Download, File, Trash2, Eye, Lock } from 'lucide-react'
-import { FadeIn } from '@/components/magicui/animated-components'
+import { HiUpload, HiDownload, HiDocument, HiTrash, HiEye, HiLockClosed, HiShieldCheck } from 'react-icons/hi'
+import { FadeIn, SlideIn, GlowCard, BorderBeam, Shimmer } from '@/components/magicui/animated-components'
 import { format } from 'date-fns'
 import { cn } from '@/lib/utils'
 
@@ -184,7 +184,7 @@ export function DocumentVault() {
               disabled={uploading}
             />
             <Button disabled={uploading} className="bg-primary text-primary-foreground">
-              <Upload className="h-4 w-4 mr-2" />
+              <HiUpload className="h-4 w-4 mr-2" />
               {uploading ? 'Uploading...' : 'Upload Document'}
             </Button>
           </div>
@@ -204,7 +204,7 @@ export function DocumentVault() {
         {documents.length === 0 ? (
           <FadeIn>
             <div className="text-center py-12">
-              <File className="h-16 w-16 text-muted-foreground mx-auto mb-4" />
+              <HiDocument className="h-16 w-16 text-muted-foreground mx-auto mb-4" />
               <h3 className="text-lg font-medium text-foreground mb-2">No documents uploaded</h3>
               <p className="text-muted-foreground mb-6">
                 Upload important documents to share with your emergency contacts
@@ -217,7 +217,7 @@ export function DocumentVault() {
                   disabled={uploading}
                 />
                 <Button disabled={uploading} className="bg-primary text-primary-foreground">
-                  <Upload className="h-4 w-4 mr-2" />
+                  <HiUpload className="h-4 w-4 mr-2" />
                   Upload Your First Document
                 </Button>
               </div>
@@ -243,7 +243,7 @@ export function DocumentVault() {
                       </div>
                     </div>
                     {doc.is_encrypted && (
-                      <Lock className="h-4 w-4 text-primary" />
+                      <HiLockClosed className="h-4 w-4 text-primary" />
                     )}
                   </div>
                   
@@ -257,7 +257,7 @@ export function DocumentVault() {
                       size="sm"
                       onClick={() => window.open(doc.file_url, '_blank')}
                     >
-                      <Eye className="h-3 w-3 mr-1" />
+                      <HiEye className="h-3 w-3 mr-1" />
                       View
                     </Button>
                     <Button
@@ -270,7 +270,7 @@ export function DocumentVault() {
                         link.click()
                       }}
                     >
-                      <Download className="h-3 w-3 mr-1" />
+                      <HiDownload className="h-3 w-3 mr-1" />
                       Download
                     </Button>
                     <Button
@@ -279,7 +279,7 @@ export function DocumentVault() {
                       onClick={() => deleteDocument(doc.id, doc.file_url.split('/').pop() || '')}
                       className="text-destructive hover:text-destructive"
                     >
-                      <Trash2 className="h-3 w-3" />
+                      <HiTrash className="h-3 w-3" />
                     </Button>
                   </div>
                 </div>

@@ -4,18 +4,18 @@ import { supabase } from '@/lib/supabase'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { 
-  Users, 
-  FileText, 
-  AlertTriangle, 
-  Activity,
-  Search,
-  Filter,
-  MoreHorizontal,
-  Ban,
-  CheckCircle,
-  Clock,
-  Shield
-} from 'lucide-react'
+  HiUsers as Users, 
+  HiDocumentText as FileText, 
+  HiExclamationCircle as AlertTriangle, 
+  HiLightningBolt as Activity,
+  HiSearch as Search,
+  HiFilter as Filter,
+  HiDotsHorizontal as MoreHorizontal,
+  HiBan as Ban,
+  HiCheckCircle as CheckCircle,
+  HiClock as Clock,
+  HiShieldCheck as Shield
+} from 'react-icons/hi'
 import { FadeIn } from '@/components/magicui/animated-components'
 import { format } from 'date-fns'
 import { cn } from '@/lib/utils'

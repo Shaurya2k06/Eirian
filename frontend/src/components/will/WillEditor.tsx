@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { Save, Trash2, Lock } from 'lucide-react'
+import { HiSave, HiTrash, HiLockClosed } from 'react-icons/hi'
 import { RichTextEditor } from '@/components/ui/rich-text-editor'
 import { useAuth } from '@/contexts/AuthContext'
 import { supabase } from '@/lib/supabase'
@@ -114,12 +114,12 @@ export function WillEditor({ willId, onSave, className }: WillEditorProps) {
     setMessage('')
 
     try {
-      let contentToSave = data.content
+      let contentToHiSave = data.content
 
       // Encrypt content if encryption is enabled
       if (data.isEncrypted) {
         try {
-          contentToSave = encryption.encrypt(data.content)
+          contentToHiSave = encryption.encrypt(data.content)
         } catch (error) {
           console.error('Encryption failed:', error)
           setMessage('Failed to encrypt content')
@@ -130,7 +130,7 @@ export function WillEditor({ willId, onSave, className }: WillEditorProps) {
 
       const willData = {
         title: data.title,
-        content: contentToSave,
+        content: contentToHiSave,
         is_encrypted: data.isEncrypted,
         user_id: user.id,
         updated_at: new Date().toISOString(),
@@ -245,7 +245,7 @@ export function WillEditor({ willId, onSave, className }: WillEditorProps) {
                 className="text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 p-2 rounded-md"
                 title="Delete Will"
               >
-                <Trash2 className="h-5 w-5" />
+                <HiTrash className="h-5 w-5" />
               </button>
             )}
           </div>
@@ -290,9 +290,9 @@ export function WillEditor({ willId, onSave, className }: WillEditorProps) {
               />
               <label htmlFor="isEncrypted" className="flex items-center text-sm font-medium text-gray-900 dark:text-white">
                 {isEncrypted ? (
-                  <Lock className="h-4 w-4 mr-2 text-blue-600" />
+                  <HiLockClosed className="h-4 w-4 mr-2 text-blue-600" />
                 ) : (
-                  <Lock className="h-4 w-4 mr-2 text-gray-500" />
+                  <HiLockClosed className="h-4 w-4 mr-2 text-gray-500" />
                 )}
                 Encrypt this will for security
               </label>
@@ -315,8 +315,8 @@ export function WillEditor({ willId, onSave, className }: WillEditorProps) {
                 disabled={saving}
                 className="flex items-center bg-gradient-to-r from-blue-600 to-purple-600 text-white font-medium py-2 px-4 rounded-md hover:from-blue-700 hover:to-purple-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-blue-500/25"
               >
-                <Save className="h-4 w-4 mr-2" />
-                {saving ? 'Saving...' : (currentWill ? 'Update Will' : 'Save Will')}
+                <HiSave className="h-4 w-4 mr-2" />
+                {saving ? 'Saving...' : (currentWill ? 'Update Will' : 'HiSave Will')}
               </button>
             </div>
           </div>

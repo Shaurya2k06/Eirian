@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { FileText, Users, Shield, Clock, Plus, Edit, Eye } from 'lucide-react'
+import { HiDocumentText, HiUsers, HiShieldCheck, HiClock, HiPlus, HiPencil, HiEye } from 'react-icons/hi'
 import { useAuth } from '@/contexts/AuthContext'
 import { supabase } from '@/lib/supabase'
 import { cn } from '@/lib/utils'
@@ -131,7 +131,7 @@ export function Dashboard({ onNavigate, className }: DashboardProps) {
         <div className="bg-card rounded-lg border p-6 shadow-sm">
           <div className="flex items-center">
             <div className="p-2 bg-primary/10 rounded-lg">
-              <FileText className="h-6 w-6 text-primary" />
+              <HiDocumentText className="h-6 w-6 text-primary" />
             </div>
             <div className="ml-4">
               <p className="text-sm text-muted-foreground">Total Wills</p>
@@ -143,7 +143,7 @@ export function Dashboard({ onNavigate, className }: DashboardProps) {
         <div className="bg-card rounded-lg border p-6 shadow-sm">
           <div className="flex items-center">
             <div className="p-2 bg-primary/10 rounded-lg">
-              <Users className="h-6 w-6 text-primary" />
+              <HiUsers className="h-6 w-6 text-primary" />
             </div>
             <div className="ml-4">
               <p className="text-sm text-muted-foreground">Emergency Contacts</p>
@@ -155,7 +155,7 @@ export function Dashboard({ onNavigate, className }: DashboardProps) {
         <div className="bg-card rounded-lg border p-6 shadow-sm">
           <div className="flex items-center">
             <div className="p-2 bg-primary/10 rounded-lg">
-              <Shield className="h-6 w-6 text-primary" />
+              <HiShieldCheck className="h-6 w-6 text-primary" />
             </div>
             <div className="ml-4">
               <p className="text-sm text-muted-foreground">Security Status</p>
@@ -170,7 +170,7 @@ export function Dashboard({ onNavigate, className }: DashboardProps) {
               "p-2 rounded-lg",
               stats.inactivityDays > 25 ? "bg-destructive/10" : "bg-primary/10"
             )}>
-              <Clock className={cn(
+              <HiClock className={cn(
                 "h-6 w-6",
                 stats.inactivityDays > 25 ? "text-destructive" : "text-primary"
               )} />
@@ -198,7 +198,7 @@ export function Dashboard({ onNavigate, className }: DashboardProps) {
               className="w-full flex items-center justify-between p-4 bg-primary/5 border border-primary/20 rounded-lg hover:bg-primary/10 transition-colors"
             >
               <div className="flex items-center">
-                <Plus className="h-5 w-5 text-primary mr-3" />
+                <HiPlus className="h-5 w-5 text-primary mr-3" />
                 <span className="font-medium text-foreground">Create New Will</span>
               </div>
               <span className="text-sm text-muted-foreground">Start writing</span>
@@ -209,7 +209,7 @@ export function Dashboard({ onNavigate, className }: DashboardProps) {
               className="w-full flex items-center justify-between p-4 bg-secondary/50 border border-border rounded-lg hover:bg-secondary/70 transition-colors"
             >
               <div className="flex items-center">
-                <Users className="h-5 w-5 text-foreground mr-3" />
+                <HiUsers className="h-5 w-5 text-foreground mr-3" />
                 <span className="font-medium text-foreground">Manage Contacts</span>
               </div>
               <span className="text-sm text-muted-foreground">Add or edit</span>
@@ -220,7 +220,7 @@ export function Dashboard({ onNavigate, className }: DashboardProps) {
               className="w-full flex items-center justify-between p-4 bg-secondary/50 border border-border rounded-lg hover:bg-secondary/70 transition-colors"
             >
               <div className="flex items-center">
-                <FileText className="h-5 w-5 text-foreground mr-3" />
+                <HiDocumentText className="h-5 w-5 text-foreground mr-3" />
                 <span className="font-medium text-foreground">View All Wills</span>
               </div>
               <span className="text-sm text-muted-foreground">Browse library</span>
@@ -241,7 +241,7 @@ export function Dashboard({ onNavigate, className }: DashboardProps) {
 
           {recentWills.length === 0 ? (
             <div className="text-center py-8">
-              <FileText className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+              <HiDocumentText className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
               <p className="text-muted-foreground">No wills created yet</p>
               <button
                 onClick={() => onNavigate('will-editor')}
@@ -268,7 +268,7 @@ export function Dashboard({ onNavigate, className }: DashboardProps) {
                       </span>
                       {will.is_encrypted && (
                         <div className="flex items-center text-xs text-primary">
-                          <Shield className="h-3 w-3 mr-1" />
+                          <HiShieldCheck className="h-3 w-3 mr-1" />
                           Encrypted
                         </div>
                       )}
@@ -280,14 +280,14 @@ export function Dashboard({ onNavigate, className }: DashboardProps) {
                       className="text-muted-foreground hover:text-foreground p-1"
                       title="View Will"
                     >
-                      <Eye className="h-4 w-4" />
+                      <HiEye className="h-4 w-4" />
                     </button>
                     <button
                       onClick={() => onNavigate('will-editor', { willId: will.id })}
                       className="text-muted-foreground hover:text-foreground p-1"
-                      title="Edit Will"
+                      title="HiPencil Will"
                     >
-                      <Edit className="h-4 w-4" />
+                      <HiPencil className="h-4 w-4" />
                     </button>
                   </div>
                 </div>
