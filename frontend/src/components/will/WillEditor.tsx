@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { Save, Lock, Unlock, Trash2 } from 'lucide-react'
+import { SaveIcon, LockIcon, UnlockIcon, DeleteIcon } from '@/components/ui/Icons'
 import { RichTextEditor } from '@/components/ui/RichTextEditor'
 import { useAuth } from '@/contexts/AuthContext'
 import { supabase } from '@/lib/supabase'
@@ -242,10 +242,10 @@ export function WillEditor({ willId, onSave, className }: WillEditorProps) {
               <button
                 type="button"
                 onClick={deleteWill}
-                className="text-destructive hover:text-destructive/80 p-2 rounded-md"
+                className="text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 p-2 rounded-md"
                 title="Delete Will"
               >
-                <Trash2 className="h-5 w-5" />
+                <DeleteIcon className="h-5 w-5" />
               </button>
             )}
           </div>
@@ -286,13 +286,13 @@ export function WillEditor({ willId, onSave, className }: WillEditorProps) {
                 {...register('isEncrypted')}
                 type="checkbox"
                 id="isEncrypted"
-                className="h-4 w-4 text-primary focus:ring-ring border-input rounded"
+                className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
               />
-              <label htmlFor="isEncrypted" className="flex items-center text-sm font-medium text-foreground">
+              <label htmlFor="isEncrypted" className="flex items-center text-sm font-medium text-gray-900 dark:text-white">
                 {isEncrypted ? (
-                  <Lock className="h-4 w-4 mr-2 text-primary" />
+                  <LockIcon className="h-4 w-4 mr-2 text-blue-600" />
                 ) : (
-                  <Unlock className="h-4 w-4 mr-2 text-muted-foreground" />
+                  <UnlockIcon className="h-4 w-4 mr-2 text-gray-500" />
                 )}
                 Encrypt this will for security
               </label>
@@ -313,9 +313,9 @@ export function WillEditor({ willId, onSave, className }: WillEditorProps) {
               <button
                 type="submit"
                 disabled={saving}
-                className="flex items-center bg-primary text-primary-foreground font-medium py-2 px-4 rounded-md hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex items-center bg-gradient-to-r from-blue-600 to-purple-600 text-white font-medium py-2 px-4 rounded-md hover:from-blue-700 hover:to-purple-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-blue-500/25"
               >
-                <Save className="h-4 w-4 mr-2" />
+                <SaveIcon className="h-4 w-4 mr-2" />
                 {saving ? 'Saving...' : (currentWill ? 'Update Will' : 'Save Will')}
               </button>
             </div>
