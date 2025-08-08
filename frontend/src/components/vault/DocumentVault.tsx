@@ -1,9 +1,8 @@
 import { useState, useEffect } from 'react'
 import { useAuth } from '@/contexts/AuthContext'
 import { supabase } from '@/lib/supabase'
-import { Button } from '@/components/ui/button'
 import { HiUpload, HiDownload, HiDocument, HiTrash, HiEye, HiLockClosed,  } from 'react-icons/hi'
-import { FadeIn, } from '@/components/magicui/animated-components'
+import { FadeIn, SlideIn, MagneticButton, SparkleEffect, AnimatedCard, WaveEffect } from '@/components/magicui/animated-components'
 import { format } from 'date-fns'
 import { cn } from '@/lib/utils'
 
@@ -157,136 +156,208 @@ export function DocumentVault() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center p-8">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-4"></div>
-          <p className="text-muted-foreground">Loading documents...</p>
+      <div className="min-h-screen bg-gradient-to-br from-zinc-950 via-black to-zinc-950 text-white overflow-hidden relative" style={{background: '#0a0a0a'}}>
+        {/* Background Effects */}
+        <div className="absolute inset-0" style={{background: '#0a0a0a'}}>
+          <div className="absolute inset-0 opacity-20">
+            <div className="absolute inset-0" style={{
+              backgroundImage: `radial-gradient(circle at 25% 25%, rgba(255,255,255,0.1) 1px, transparent 1px)`,
+              backgroundSize: '60px 60px'
+            }} />
+          </div>
+          <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-white/5 rounded-full blur-3xl animate-pulse-subtle"></div>
+          <div className="absolute bottom-1/3 left-1/4 w-80 h-80 bg-white/3 rounded-full blur-3xl animate-pulse-subtle" style={{animationDelay: '3s'}}></div>
+        </div>
+        
+        <div className="flex items-center justify-center min-h-screen relative z-10">
+          <div className="text-center">
+            <div className="relative">
+              <SparkleEffect />
+              <div className="animate-spin rounded-full h-12 w-12 bg-gradient-to-r from-white/20 to-white/5 mx-auto mb-4 relative">
+                <div className="absolute inset-2 rounded-full bg-black"></div>
+              </div>
+            </div>
+            <p className="text-white/60 font-medium" style={{fontFamily: 'Space Grotesk, sans-serif'}}>Loading your secure vault...</p>
+          </div>
         </div>
       </div>
     )
   }
 
   return (
-    <div className="max-w-6xl mx-auto">
-      <div className="bg-card rounded-lg border p-6 shadow-sm">
-        <div className="flex items-center justify-between mb-6">
-          <div>
-            <h2 className="text-2xl font-semibold text-foreground">Document Vault</h2>
-            <p className="text-muted-foreground mt-1">
-              Securely store important documents for your loved ones
-            </p>
-          </div>
-          <div className="relative">
-            <input
-              type="file"
-              onChange={uploadDocument}
-              className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-              disabled={uploading}
-            />
-            <Button disabled={uploading} className="bg-primary text-primary-foreground">
-              <HiUpload className="h-4 w-4 mr-2" />
-              {uploading ? 'Uploading...' : 'Upload Document'}
-            </Button>
-          </div>
+    <div className="min-h-screen bg-gradient-to-br from-zinc-950 via-black to-zinc-950 text-white overflow-hidden relative" style={{background: '#0a0a0a'}}>
+      {/* Background Effects */}
+      <WaveEffect />
+      <div className="absolute inset-0" style={{background: '#0a0a0a'}}>
+        <div className="absolute inset-0 opacity-20">
+          <div className="absolute inset-0" style={{
+            backgroundImage: `radial-gradient(circle at 25% 25%, rgba(255,255,255,0.1) 1px, transparent 1px)`,
+            backgroundSize: '60px 60px'
+          }} />
         </div>
+        <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-white/5 rounded-full blur-3xl animate-pulse-subtle"></div>
+        <div className="absolute bottom-1/3 left-1/4 w-80 h-80 bg-white/3 rounded-full blur-3xl animate-pulse-subtle" style={{animationDelay: '3s'}}></div>
+        <div className="absolute top-1/2 right-1/3 w-64 h-64 bg-white/4 rounded-full blur-2xl animate-pulse-subtle" style={{animationDelay: '6s'}}></div>
+      </div>
 
-        {message && (
-          <div className={cn(
-            "p-3 rounded-md text-sm mb-6",
-            message.includes('success') 
-              ? "bg-primary/10 text-primary border border-primary/20"
-              : "bg-destructive/10 text-destructive border border-destructive/20"
-          )}>
-            {message}
-          </div>
-        )}
-
-        {documents.length === 0 ? (
-          <FadeIn>
-            <div className="text-center py-12">
-              <HiDocument className="h-16 w-16 text-muted-foreground mx-auto mb-4" />
-              <h3 className="text-lg font-medium text-foreground mb-2">No documents uploaded</h3>
-              <p className="text-muted-foreground mb-6">
-                Upload important documents to share with your emergency contacts
-              </p>
-              <div className="relative inline-block">
-                <input
-                  type="file"
-                  onChange={uploadDocument}
-                  className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-                  disabled={uploading}
-                />
-                <Button disabled={uploading} className="bg-primary text-primary-foreground">
-                  <HiUpload className="h-4 w-4 mr-2" />
-                  Upload Your First Document
-                </Button>
+      <div className="max-w-6xl mx-auto relative z-10 p-8">
+        <AnimatedCard className="backdrop-blur-xl bg-white/5 rounded-2xl p-8 relative overflow-hidden">
+          <SparkleEffect />
+          <div className="flex items-center justify-between mb-8">
+            <FadeIn delay={0.1}>
+              <div>
+                <h2 className="text-4xl font-bold text-white mb-2" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
+                  Document Vault
+                </h2>
+                <p className="text-white/60 text-lg" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
+                  Securely store important documents for your loved ones
+                </p>
               </div>
-            </div>
-          </FadeIn>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {documents.map((doc, index) => (
-              <FadeIn key={doc.id} delay={0.1 * index}>
-                <div className="bg-muted/50 rounded-lg border p-6 hover:shadow-md transition-shadow">
-                  <div className="flex items-start justify-between mb-4">
-                    <div className="flex items-center space-x-3">
-                      <div className="text-2xl">
-                        {getFileIcon(doc.mime_type)}
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <h3 className="text-sm font-medium text-foreground truncate">
-                          {doc.filename}
-                        </h3>
-                        <p className="text-xs text-muted-foreground">
-                          {formatFileSize(doc.file_size)}
-                        </p>
+            </FadeIn>
+              <SlideIn direction="right" delay={0.2}>
+                <div className="relative">
+                  <input
+                    type="file"
+                    onChange={uploadDocument}
+                    className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                    disabled={uploading}
+                  />
+                  <MagneticButton strength={20}>
+                    <div className="bg-gradient-to-r from-zinc-800/90 to-zinc-700/90 text-white hover:bg-gradient-to-r hover:from-zinc-700/95 hover:to-zinc-600/95 backdrop-blur-xl hover:scale-105 transition-all duration-500 relative overflow-hidden group shadow-2xl hover:shadow-white/20 font-bold px-6 py-3 rounded-lg cursor-pointer flex items-center">
+                      <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-blue-400/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                      <div className="absolute inset-0 animate-shimmer bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-0 group-hover:opacity-100"></div>
+                      <div className="flex items-center relative z-10">
+                        <HiUpload className="h-4 w-4 mr-2 group-hover:scale-110 transition-transform duration-300" />
+                        <span className="group-hover:tracking-wider transition-all duration-300" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
+                          {uploading ? 'Uploading...' : 'Upload Document'}
+                        </span>
                       </div>
                     </div>
-                    {doc.is_encrypted && (
-                      <HiLockClosed className="h-4 w-4 text-primary" />
-                    )}
-                  </div>
-                  
-                  <div className="text-xs text-muted-foreground mb-4">
-                    Uploaded {format(new Date(doc.uploaded_at), 'MMM d, yyyy')}
-                  </div>
-                  
-                  <div className="flex items-center space-x-2">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => window.open(doc.file_url, '_blank')}
-                    >
-                      <HiEye className="h-3 w-3 mr-1" />
-                      View
-                    </Button>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => {
-                        const link = document.createElement('a')
-                        link.href = doc.file_url
-                        link.download = doc.filename
-                        link.click()
-                      }}
-                    >
-                      <HiDownload className="h-3 w-3 mr-1" />
-                      Download
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => deleteDocument(doc.id, doc.file_url.split('/').pop() || '')}
-                      className="text-destructive hover:text-destructive"
-                    >
-                      <HiTrash className="h-3 w-3" />
-                    </Button>
-                  </div>
+                  </MagneticButton>
                 </div>
-              </FadeIn>
-            ))}
-          </div>
-        )}
+              </SlideIn>
+            </div>
+
+          {message && (
+            <FadeIn delay={0.3}>
+              <div className={cn(
+                "p-4 rounded-lg text-sm mb-6 backdrop-blur-sm relative overflow-hidden",
+                message.includes('success') 
+                  ? "bg-green-500/10 text-green-400"
+                  : "bg-red-500/10 text-red-400"
+              )}>
+                <div className="absolute inset-0 bg-gradient-to-r from-white/5 to-transparent opacity-50"></div>
+                <span className="relative z-10 font-medium" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
+                  {message}
+                </span>
+              </div>
+            </FadeIn>
+          )}
+
+          {documents.length === 0 ? (
+            <FadeIn delay={0.4}>
+              <div className="text-center py-16 relative">
+                <SparkleEffect />
+                <HiDocument className="h-20 w-20 text-white/30 mx-auto mb-6 relative z-10" />
+                <h3 className="text-2xl font-bold text-white mb-3 relative z-10" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
+                  No documents uploaded
+                </h3>
+                <p className="text-white/60 mb-8 text-lg relative z-10" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
+                  Upload important documents to share with your emergency contacts
+                </p>
+                <div className="relative inline-block">
+                  <input
+                    type="file"
+                    onChange={uploadDocument}
+                    className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                    disabled={uploading}
+                  />
+                  <MagneticButton strength={25}>
+                    <div className="bg-gradient-to-r from-zinc-800/90 to-zinc-700/90 text-white hover:bg-gradient-to-r hover:from-zinc-700/95 hover:to-zinc-600/95 backdrop-blur-xl hover:scale-105 transition-all duration-500 relative overflow-hidden group shadow-2xl hover:shadow-white/20 font-bold px-8 py-4 rounded-lg cursor-pointer">
+                      <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-blue-400/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                      <div className="absolute inset-0 animate-shimmer bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-0 group-hover:opacity-100"></div>
+                      <div className="flex items-center relative z-10">
+                        <HiUpload className="h-5 w-5 mr-3 group-hover:scale-110 transition-transform duration-300" />
+                        <span className="text-lg group-hover:tracking-wider transition-all duration-300" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
+                          Upload Your First Document
+                        </span>
+                      </div>
+                    </div>
+                  </MagneticButton>
+                </div>
+              </div>
+            </FadeIn>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {documents.map((doc, index) => (
+                <FadeIn key={doc.id} delay={0.1 * index + 0.5}>
+                  <AnimatedCard className="backdrop-blur-sm bg-white/5 rounded-lg p-6 hover:bg-white/10 transition-all duration-500 group relative overflow-hidden">
+                    <div className="absolute inset-0 bg-gradient-to-r from-white/5 via-white/10 to-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    
+                    <div className="flex items-start justify-between mb-4 relative z-10">
+                      <div className="flex items-center space-x-3">
+                        <div className="text-3xl group-hover:scale-110 transition-transform duration-300">
+                          {getFileIcon(doc.mime_type)}
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <h3 className="text-base font-bold text-white truncate group-hover:text-white/90 transition-colors duration-300" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
+                            {doc.filename}
+                          </h3>
+                          <p className="text-sm text-white/50" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
+                            {formatFileSize(doc.file_size)}
+                          </p>
+                        </div>
+                      </div>
+                      {doc.is_encrypted && (
+                        <HiLockClosed className="h-5 w-5 text-blue-400 group-hover:scale-110 transition-transform duration-300" />
+                      )}
+                    </div>
+                    
+                    <div className="text-sm text-white/40 mb-6 relative z-10" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
+                      Uploaded {format(new Date(doc.uploaded_at), 'MMM d, yyyy')}
+                    </div>
+                    
+                    <div className="flex items-center space-x-2 relative z-10">
+                      <MagneticButton strength={10}>
+                        <div
+                          className="bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white px-4 py-2 rounded-lg cursor-pointer transition-all duration-300 group/btn font-medium flex items-center"
+                          onClick={() => window.open(doc.file_url, '_blank')}
+                          style={{fontFamily: 'Space Grotesk, sans-serif'}}
+                        >
+                          <HiEye className="h-4 w-4 mr-2 group-hover/btn:scale-110 transition-transform duration-200" />
+                          View
+                        </div>
+                      </MagneticButton>
+                      <MagneticButton strength={10}>
+                        <div
+                          className="bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white px-4 py-2 rounded-lg cursor-pointer transition-all duration-300 group/btn font-medium flex items-center"
+                          onClick={() => {
+                            const link = document.createElement('a')
+                            link.href = doc.file_url
+                            link.download = doc.filename
+                            link.click()
+                          }}
+                          style={{fontFamily: 'Space Grotesk, sans-serif'}}
+                        >
+                          <HiDownload className="h-4 w-4 mr-2 group-hover/btn:scale-110 transition-transform duration-200" />
+                          Download
+                        </div>
+                      </MagneticButton>
+                      <MagneticButton strength={10}>
+                        <div
+                          className="bg-red-500/20 hover:bg-red-500/30 backdrop-blur-sm text-red-400 hover:text-red-300 px-3 py-2 rounded-lg cursor-pointer transition-all duration-300 group/btn flex items-center"
+                          onClick={() => deleteDocument(doc.id, doc.file_url.split('/').pop() || '')}
+                        >
+                          <HiTrash className="h-4 w-4 group-hover/btn:scale-110 transition-transform duration-200" />
+                        </div>
+                      </MagneticButton>
+                    </div>
+                  </AnimatedCard>
+                </FadeIn>
+              ))}
+            </div>
+          )}
+        </AnimatedCard>
       </div>
     </div>
   )

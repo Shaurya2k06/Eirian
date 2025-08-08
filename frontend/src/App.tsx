@@ -10,7 +10,6 @@ import { AdminDashboard } from '@/components/admin/AdminDashboard'
 import { ConsentSystem } from '@/components/consent/ConsentSystem'
 import { WillList } from '@/components/will/WillList'
 import { UserSettings } from '@/components/settings/UserSettings'
-import { Button } from '@/components/ui/button'
 import { FadeIn, SlideIn, MagneticButton } from '@/components/magicui/animated-components'
 import './App.css'
 
@@ -168,16 +167,14 @@ function AppContent() {
             </div>
           </SlideIn>
           <SlideIn direction="right" delay={0.3}>
-            <Button
-              variant="ghost"
-              size="icon"
+            <div
               onClick={() => setSidebarOpen(!sidebarOpen)}
-              className="bg-white/10 hover:bg-white/20 backdrop-blur-sm transition-all duration-300 h-10 w-10 relative overflow-hidden group"
+              className="bg-white/10 hover:bg-white/20 backdrop-blur-sm transition-all duration-300 h-10 w-10 relative overflow-hidden group cursor-pointer flex items-center justify-center rounded-lg"
             >
               <span className="text-xl relative z-10 group-hover:scale-110 transition-transform duration-200">
                 {sidebarOpen ? '×' : '≡'}
               </span>
-            </Button>
+            </div>
           </SlideIn>
         </div>
       </FadeIn>
@@ -189,7 +186,7 @@ function AppContent() {
           ${sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
         `}>
           <FadeIn delay={0.1}>
-            <div className="p-8 border-b border-white/20 hidden lg:block relative overflow-hidden">
+            <div className="p-8 hidden lg:block relative overflow-hidden">
               <div className="flex items-center space-x-4 relative z-10">
                 <div className="relative">
                   <div className="absolute inset-0 animate-pulse-subtle rounded-full bg-white/5"></div>
@@ -200,6 +197,8 @@ function AppContent() {
                   <p className="text-xs text-white/60 font-mono" style={{fontFamily: 'Space Grotesk, sans-serif'}}>Digital Legacy</p>
                 </div>
               </div>
+              {/* Subtle separator without border */}
+              <div className="absolute bottom-0 left-8 right-8 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
             </div>
           </FadeIn>
 
@@ -208,9 +207,8 @@ function AppContent() {
               <FadeIn key={item.id} delay={index * 0.1 + 0.2}>
                 <div className="relative group">
                   <MagneticButton strength={15}>
-                    <Button
-                      variant={currentView === item.id ? "secondary" : "ghost"}
-                      className={`w-full justify-start group bg-white/5 hover:bg-white/10 backdrop-blur-sm transition-all duration-300 font-bold text-base h-14 relative overflow-hidden rounded-lg ${
+                    <div
+                      className={`w-full justify-start group bg-white/5 hover:bg-white/10 backdrop-blur-sm transition-all duration-300 font-bold text-base h-14 relative overflow-hidden rounded-lg cursor-pointer flex items-center px-4 ${
                         currentView === item.id ? 'bg-white/15 shadow-2xl' : ''
                       }`}
                       onClick={() => navigate(item.id as ViewType)}
@@ -229,7 +227,7 @@ function AppContent() {
                       {currentView === item.id && (
                         <div className="absolute left-0 top-0 w-1 h-full bg-gradient-to-b from-white/50 to-white/20"></div>
                       )}
-                    </Button>
+                    </div>
                   </MagneticButton>
                 </div>
               </FadeIn>
@@ -254,11 +252,9 @@ function AppContent() {
               </div>
             </FadeIn>
             <FadeIn delay={0.6}>
-              <Button
-                variant="outline"
-                className="w-full group bg-gradient-to-r from-zinc-800/90 to-zinc-700/90 text-white hover:bg-gradient-to-r hover:from-zinc-700/95 hover:to-zinc-600/95 backdrop-blur-xl hover:scale-105 transition-all duration-500 relative overflow-hidden shadow-2xl hover:shadow-white/20 font-bold h-12 rounded-lg"
+              <div
+                className="w-full group bg-gradient-to-r from-zinc-800/90 to-zinc-700/90 text-white hover:bg-gradient-to-r hover:from-zinc-700/95 hover:to-zinc-600/95 backdrop-blur-xl hover:scale-105 transition-all duration-500 relative overflow-hidden shadow-2xl hover:shadow-white/20 font-bold h-12 rounded-lg cursor-pointer flex items-center justify-center"
                 onClick={handleSignOut}
-                disabled={isSigningOut}
                 style={{fontFamily: 'Space Grotesk, sans-serif'}}
               >
                 <div className="absolute inset-0 bg-gradient-to-r from-red-500/20 to-red-400/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
@@ -271,7 +267,7 @@ function AppContent() {
                     {isSigningOut ? 'Signing Out...' : 'Sign Out'}
                   </span>
                 </div>
-              </Button>
+              </div>
             </FadeIn>
           </div>
         </div>
@@ -298,16 +294,15 @@ function AppContent() {
                 <div>
                   <FadeIn delay={0.1}>
                     <div className="mb-8">
-                      <Button
-                        variant="ghost"
+                      <div
                         onClick={() => navigate('dashboard')}
-                        className="bg-gradient-to-r from-zinc-800/90 to-zinc-700/90 text-white hover:bg-gradient-to-r hover:from-zinc-700/95 hover:to-zinc-600/95 backdrop-blur-xl hover:scale-105 transition-all duration-500 relative overflow-hidden group shadow-2xl hover:shadow-white/20 font-bold px-6 py-3 rounded-lg"
+                        className="bg-gradient-to-r from-zinc-800/90 to-zinc-700/90 text-white hover:bg-gradient-to-r hover:from-zinc-700/95 hover:to-zinc-600/95 backdrop-blur-xl hover:scale-105 transition-all duration-500 relative overflow-hidden group shadow-2xl hover:shadow-white/20 font-bold px-6 py-3 rounded-lg cursor-pointer inline-flex items-center"
                         style={{fontFamily: 'Space Grotesk, sans-serif'}}
                       >
                         <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-blue-400/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                         <div className="absolute inset-0 animate-shimmer bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-0 group-hover:opacity-100"></div>
                         <span className="relative z-10">← Back to Dashboard</span>
-                      </Button>
+                      </div>
                     </div>
                   </FadeIn>
                   <SlideIn direction="left" delay={0.2}>
