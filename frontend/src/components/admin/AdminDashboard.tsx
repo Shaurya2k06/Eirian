@@ -1,5 +1,8 @@
 import { useState, useEffect } from 'react'
 import { useAuth } from '@/contexts/AuthContext'
+// import { supabase } from '@/lib/supabase'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
 import { 
   HiUsers as Users, 
   HiDocumentText as FileText, 
@@ -13,16 +16,7 @@ import {
   HiClock as Clock,
   HiShieldCheck as Shield
 } from 'react-icons/hi'
-import { 
-  FadeIn, 
-  Shimmer, 
-  SparkleEffect, 
-  WaveEffect, 
-  OrbitingElements, 
-  MagneticButton, 
-  AnimatedCard, 
-  Typewriter 
-} from '@/components/magicui/animated-components'
+import { FadeIn } from '@/components/magicui/animated-components'
 import { format } from 'date-fns'
 import { cn } from '@/lib/utils'
 
@@ -165,6 +159,23 @@ export function AdminDashboard() {
     ))
   }
 
+  const getStatusColor = (status: string) => {
+    switch (status) {
+      case 'active':
+        return 'text-green-600 bg-green-100'
+      case 'inactive':
+        return 'text-yellow-600 bg-yellow-100'
+      case 'suspended':
+        return 'text-red-600 bg-red-100'
+      case 'resolved':
+        return 'text-green-600 bg-green-100'
+      case 'pending':
+        return 'text-orange-600 bg-orange-100'
+      default:
+        return 'text-gray-600 bg-gray-100'
+    }
+  }
+
   const getAlertIcon = (type: string) => {
     switch (type) {
       case 'inactivity_trigger':
@@ -189,23 +200,10 @@ export function AdminDashboard() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-zinc-950 via-black to-zinc-950 text-foreground overflow-hidden relative" style={{background: '#0a0a0a'}}>
-        <div className="absolute inset-0" style={{background: '#0a0a0a'}}>
-          <div className="absolute inset-0 opacity-20">
-            <div className="absolute inset-0" style={{
-              backgroundImage: `radial-gradient(circle at 25% 25%, rgba(255,255,255,0.1) 1px, transparent 1px)`,
-              backgroundSize: '60px 60px'
-            }} />
-          </div>
-        </div>
-        
-        <div className="flex items-center justify-center min-h-screen relative z-10">
-          <div className="text-center">
-            <OrbitingElements radius={40} duration={8}>
-              <div className="animate-spin rounded-full h-12 w-12 border-2 border-white/20 border-t-white mx-auto mb-6"></div>
-            </OrbitingElements>
-            <p className="text-white/70 text-lg" style={{fontFamily: 'Space Grotesk, sans-serif'}}>Loading admin dashboard...</p>
-          </div>
+      <div className="flex items-center justify-center p-8">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-4"></div>
+          <p className="text-muted-foreground">Loading admin dashboard...</p>
         </div>
       </div>
     )
@@ -216,39 +214,13 @@ export function AdminDashboard() {
 
   if (!isAdmin) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-zinc-950 via-black to-zinc-950 text-foreground overflow-hidden relative" style={{background: '#0a0a0a'}}>
-        <div className="absolute inset-0" style={{background: '#0a0a0a'}}>
-          <div className="absolute inset-0 opacity-20">
-            <div className="absolute inset-0" style={{
-              backgroundImage: `radial-gradient(circle at 25% 25%, rgba(255,255,255,0.1) 1px, transparent 1px)`,
-              backgroundSize: '60px 60px'
-            }} />
-          </div>
-        </div>
-        
-        <div className="flex items-center justify-center min-h-screen relative z-10">
-          <AnimatedCard delay={0.1}>
-            <div className="p-12 bg-white/5 backdrop-blur-lg rounded-2xl text-center relative overflow-hidden max-w-md mx-auto">
-              <SparkleEffect count={8} />
-              <div className="relative z-10">
-                <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-white/10 mb-6 backdrop-blur-sm">
-                  <OrbitingElements radius={30} duration={10}>
-                    <Shield className="h-10 w-10 text-white" />
-                  </OrbitingElements>
-                </div>
-                <h2 className="text-3xl font-light text-white mb-4" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
-                  <Shimmer>Access Denied</Shimmer>
-                </h2>
-                <p className="text-white/60 text-lg" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
-                  <Typewriter 
-                    text="You don't have permission to access the admin dashboard."
-                    delay={1}
-                    speed={30}
-                  />
-                </p>
-              </div>
-            </div>
-          </AnimatedCard>
+      <div className="max-w-4xl mx-auto">
+        <div className="bg-card rounded-lg border p-12 text-center">
+          <Shield className="h-16 w-16 text-muted-foreground mx-auto mb-4" />
+          <h2 className="text-2xl font-semibold text-foreground mb-2">Access Denied</h2>
+          <p className="text-muted-foreground">
+            You don't have permission to access the admin dashboard.
+          </p>
         </div>
       </div>
     )
@@ -261,362 +233,266 @@ export function AdminDashboard() {
   ]
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-zinc-950 via-black to-zinc-950 text-foreground overflow-hidden relative" style={{background: '#0a0a0a'}}>
-      {/* Background Effects */}
-      <div className="absolute inset-0" style={{background: '#0a0a0a'}}>
-        <div className="absolute inset-0 opacity-20">
-          <div className="absolute inset-0" style={{
-            backgroundImage: `radial-gradient(circle at 25% 25%, rgba(255,255,255,0.1) 1px, transparent 1px)`,
-            backgroundSize: '60px 60px'
-          }} />
+    <div className="max-w-6xl mx-auto">
+      <div className="bg-card rounded-lg border shadow-sm">
+        <div className="p-6 border-b border-border">
+          <h2 className="text-2xl font-semibold text-foreground">Admin Dashboard</h2>
+          <p className="text-muted-foreground mt-1">
+            Monitor system health and manage user accounts
+          </p>
         </div>
-        
-        {/* Animated orbs */}
-        <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-white/5 rounded-full blur-3xl animate-pulse-subtle"></div>
-        <div className="absolute bottom-1/3 left-1/4 w-80 h-80 bg-white/3 rounded-full blur-3xl animate-pulse-subtle" style={{animationDelay: '3s'}}></div>
-      </div>
 
-      <div className="max-w-7xl mx-auto relative z-10 p-6">
-        <AnimatedCard delay={0.1}>
-          <div className="p-8 bg-white/5 backdrop-blur-lg rounded-2xl relative overflow-hidden">
-            <WaveEffect />
-            <div className="relative z-10">
-              {/* Header */}
-              <div className="mb-8">
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-white/10 backdrop-blur-sm">
-                    <OrbitingElements radius={25} duration={8}>
-                      <Shield className="h-8 w-8 text-white" />
-                    </OrbitingElements>
+        {/* Tabs */}
+        <div className="flex border-b border-border">
+          {tabs.map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id as typeof activeTab)}
+              className={cn(
+                "flex items-center space-x-2 px-6 py-4 text-sm font-medium border-b-2 transition-colors",
+                activeTab === tab.id
+                  ? "border-primary text-primary"
+                  : "border-transparent text-muted-foreground hover:text-foreground"
+              )}
+            >
+              <tab.icon className="h-4 w-4" />
+              <span>{tab.label}</span>
+            </button>
+          ))}
+        </div>
+
+        <div className="p-6">
+          {/* Overview Tab */}
+          {activeTab === 'overview' && (
+            <FadeIn>
+              <div className="space-y-6">
+                {/* Stats Grid */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                  <div className="bg-muted/50 rounded-lg p-6">
+                    <div className="flex items-center">
+                      <div className="p-2 bg-primary/10 rounded-lg">
+                        <Users className="h-6 w-6 text-primary" />
+                      </div>
+                      <div className="ml-4">
+                        <p className="text-sm text-muted-foreground">Total Users</p>
+                        <p className="text-2xl font-semibold text-foreground">{stats.totalUsers}</p>
+                      </div>
+                    </div>
                   </div>
-                  <div>
-                    <h2 className="text-4xl font-light text-white" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
-                      <Shimmer>Admin Dashboard</Shimmer>
-                    </h2>
-                    <p className="text-white/60 text-lg mt-2" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
-                      <Typewriter 
-                        text="Monitor system health and manage user accounts"
-                        delay={1}
-                        speed={40}
-                      />
-                    </p>
+
+                  <div className="bg-muted/50 rounded-lg p-6">
+                    <div className="flex items-center">
+                      <div className="p-2 bg-primary/10 rounded-lg">
+                        <FileText className="h-6 w-6 text-primary" />
+                      </div>
+                      <div className="ml-4">
+                        <p className="text-sm text-muted-foreground">Total Wills</p>
+                        <p className="text-2xl font-semibold text-foreground">{stats.totalWills}</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-muted/50 rounded-lg p-6">
+                    <div className="flex items-center">
+                      <div className="p-2 bg-destructive/10 rounded-lg">
+                        <AlertTriangle className="h-6 w-6 text-destructive" />
+                      </div>
+                      <div className="ml-4">
+                        <p className="text-sm text-muted-foreground">Active Alerts</p>
+                        <p className="text-2xl font-semibold text-foreground">{stats.activeAlerts}</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-muted/50 rounded-lg p-6">
+                    <div className="flex items-center">
+                      <div className="p-2 bg-yellow-100 rounded-lg">
+                        <Clock className="h-6 w-6 text-yellow-600" />
+                      </div>
+                      <div className="ml-4">
+                        <p className="text-sm text-muted-foreground">Inactive Users</p>
+                        <p className="text-2xl font-semibold text-foreground">{stats.inactiveUsers}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Recent Alerts */}
+                <div>
+                  <h3 className="text-lg font-medium text-foreground mb-4">Recent Alerts</h3>
+                  <div className="space-y-3">
+                    {alerts.slice(0, 3).map((alert) => {
+                      const AlertIcon = getAlertIcon(alert.type)
+                      return (
+                        <div key={alert.id} className="bg-muted/50 rounded-lg p-4">
+                          <div className="flex items-start space-x-3">
+                            <AlertIcon className="h-5 w-5 text-destructive mt-0.5" />
+                            <div className="flex-1">
+                              <p className="text-sm font-medium text-foreground">
+                                {alert.message}
+                              </p>
+                              <div className="flex items-center space-x-2 mt-1">
+                                <span className="text-xs text-muted-foreground">
+                                  {alert.user_email}
+                                </span>
+                                <span className="text-xs text-muted-foreground">
+                                  {format(new Date(alert.created_at), 'PPp')}
+                                </span>
+                              </div>
+                            </div>
+                            <span className={cn(
+                              "px-2 py-1 rounded-full text-xs font-medium",
+                              getStatusColor(alert.status)
+                            )}>
+                              {alert.status}
+                            </span>
+                          </div>
+                        </div>
+                      )
+                    })}
                   </div>
                 </div>
               </div>
+            </FadeIn>
+          )}
 
-              {/* Tabs */}
-              <div className="flex gap-2 mb-8">
-                {tabs.map((tab) => (
-                  <MagneticButton key={tab.id}>
-                    <button
-                      onClick={() => setActiveTab(tab.id as typeof activeTab)}
-                      className={cn(
-                        "flex items-center space-x-3 px-6 py-3 rounded-xl transition-all duration-300 backdrop-blur-sm border",
-                        activeTab === tab.id
-                          ? "bg-white/10 border-white/20 text-white"
-                          : "bg-white/5 border-white/10 text-white/60 hover:bg-white/10 hover:text-white hover:border-white/20"
-                      )}
-                      style={{fontFamily: 'Space Grotesk, sans-serif'}}
-                    >
-                      <tab.icon className="h-5 w-5" />
-                      <span className="font-medium">{tab.label}</span>
-                    </button>
-                  </MagneticButton>
-                ))}
+          {/* Users Tab */}
+          {activeTab === 'users' && (
+            <FadeIn>
+              <div className="space-y-6">
+                <div className="flex items-center space-x-4">
+                  <div className="relative flex-1">
+                    <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <Input
+                      placeholder="Search users..."
+                      value={searchTerm}
+                      onChange={(e) => setSearchTerm(e.target.value)}
+                      className="pl-10"
+                    />
+                  </div>
+                  <Button variant="outline">
+                    <Filter className="h-4 w-4 mr-2" />
+                    Filter
+                  </Button>
+                </div>
+
+                <div className="space-y-3">
+                  {filteredUsers.map((user) => (
+                    <div key={user.id} className="bg-muted/50 rounded-lg p-4">
+                      <div className="flex items-center justify-between">
+                        <div className="flex-1">
+                          <div className="flex items-center space-x-3">
+                            <p className="font-medium text-foreground">{user.email}</p>
+                            <span className={cn(
+                              "px-2 py-1 rounded-full text-xs font-medium",
+                              getStatusColor(user.status)
+                            )}>
+                              {user.status}
+                            </span>
+                          </div>
+                          <div className="flex items-center space-x-4 mt-1 text-sm text-muted-foreground">
+                            <span>Joined: {format(new Date(user.created_at), 'MMM d, yyyy')}</span>
+                            {user.last_sign_in_at && (
+                              <span>Last seen: {format(new Date(user.last_sign_in_at), 'MMM d, yyyy')}</span>
+                            )}
+                            <span>{user.will_count} wills</span>
+                            <span>{user.contact_count} contacts</span>
+                          </div>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          {user.status !== 'suspended' && (
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() => suspendUser(user.id)}
+                            >
+                              <Ban className="h-3 w-3 mr-1" />
+                              Suspend
+                            </Button>
+                          )}
+                          <Button variant="ghost" size="sm">
+                            <MoreHorizontal className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
-              {/* Overview Tab */}
-              {activeTab === 'overview' && (
-                <FadeIn>
-                  <div className="space-y-8">
-                    {/* Stats Grid */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                      <AnimatedCard delay={0.1}>
-                        <div className="p-6 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10 relative overflow-hidden">
-                          <SparkleEffect count={3} />
-                          <div className="flex items-center relative z-10">
-                            <div className="p-3 bg-white/10 rounded-xl backdrop-blur-sm">
-                              <OrbitingElements radius={15} duration={6}>
-                                <Users className="h-6 w-6 text-white" />
-                              </OrbitingElements>
-                            </div>
-                            <div className="ml-4">
-                              <p className="text-sm text-white/60" style={{fontFamily: 'Space Grotesk, sans-serif'}}>Total Users</p>
-                              <p className="text-3xl font-light text-white" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
-                                <Shimmer>{stats.totalUsers}</Shimmer>
-                              </p>
-                            </div>
-                          </div>
-                        </div>
-                      </AnimatedCard>
+            </FadeIn>
+          )}
 
-                      <AnimatedCard delay={0.2}>
-                        <div className="p-6 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10 relative overflow-hidden">
-                          <SparkleEffect count={3} />
-                          <div className="flex items-center relative z-10">
-                            <div className="p-3 bg-white/10 rounded-xl backdrop-blur-sm">
-                              <OrbitingElements radius={15} duration={8}>
-                                <FileText className="h-6 w-6 text-white" />
-                              </OrbitingElements>
-                            </div>
-                            <div className="ml-4">
-                              <p className="text-sm text-white/60" style={{fontFamily: 'Space Grotesk, sans-serif'}}>Total Wills</p>
-                              <p className="text-3xl font-light text-white" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
-                                <Shimmer>{stats.totalWills}</Shimmer>
-                              </p>
-                            </div>
-                          </div>
-                        </div>
-                      </AnimatedCard>
-
-                      <AnimatedCard delay={0.3}>
-                        <div className="p-6 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10 relative overflow-hidden">
-                          <SparkleEffect count={3} />
-                          <div className="flex items-center relative z-10">
-                            <div className="p-3 bg-red-500/20 rounded-xl backdrop-blur-sm">
-                              <OrbitingElements radius={15} duration={10}>
-                                <AlertTriangle className="h-6 w-6 text-red-400" />
-                              </OrbitingElements>
-                            </div>
-                            <div className="ml-4">
-                              <p className="text-sm text-white/60" style={{fontFamily: 'Space Grotesk, sans-serif'}}>Active Alerts</p>
-                              <p className="text-3xl font-light text-red-400" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
-                                <Shimmer>{stats.activeAlerts}</Shimmer>
-                              </p>
-                            </div>
-                          </div>
-                        </div>
-                      </AnimatedCard>
-
-                      <AnimatedCard delay={0.4}>
-                        <div className="p-6 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10 relative overflow-hidden">
-                          <SparkleEffect count={3} />
-                          <div className="flex items-center relative z-10">
-                            <div className="p-3 bg-yellow-500/20 rounded-xl backdrop-blur-sm">
-                              <OrbitingElements radius={15} duration={12}>
-                                <Clock className="h-6 w-6 text-yellow-400" />
-                              </OrbitingElements>
-                            </div>
-                            <div className="ml-4">
-                              <p className="text-sm text-white/60" style={{fontFamily: 'Space Grotesk, sans-serif'}}>Inactive Users</p>
-                              <p className="text-3xl font-light text-yellow-400" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
-                                <Shimmer>{stats.inactiveUsers}</Shimmer>
-                              </p>
-                            </div>
-                          </div>
-                        </div>
-                      </AnimatedCard>
-                    </div>
-
-                    {/* Recent Alerts */}
-                    <div>
-                      <h3 className="text-2xl font-light text-white mb-6" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
-                        <Shimmer>Recent Alerts</Shimmer>
-                      </h3>
-                      <div className="space-y-4">
-                        {alerts.slice(0, 3).map((alert, index) => {
-                          const AlertIcon = getAlertIcon(alert.type)
-                          return (
-                            <AnimatedCard key={alert.id} delay={0.1 * index}>
-                              <div className="p-6 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10">
-                                <div className="flex items-start space-x-4">
-                                  <div className="p-2 bg-red-500/20 rounded-lg backdrop-blur-sm">
-                                    <AlertIcon className="h-5 w-5 text-red-400" />
-                                  </div>
-                                  <div className="flex-1">
-                                    <p className="text-sm font-medium text-white mb-2" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
-                                      {alert.message}
-                                    </p>
-                                    <div className="flex items-center space-x-4 text-xs text-white/60">
-                                      <span style={{fontFamily: 'Space Grotesk, sans-serif'}}>{alert.user_email}</span>
-                                      <span style={{fontFamily: 'Space Grotesk, sans-serif'}}>
-                                        {format(new Date(alert.created_at), 'PPp')}
-                                      </span>
-                                    </div>
-                                  </div>
-                                  <span className={cn(
-                                    "px-3 py-1 rounded-full text-xs font-medium backdrop-blur-sm",
-                                    alert.status === 'resolved' 
-                                      ? "bg-green-500/20 text-green-400 border border-green-500/30"
-                                      : "bg-orange-500/20 text-orange-400 border border-orange-500/30"
-                                  )} style={{fontFamily: 'Space Grotesk, sans-serif'}}>
-                                    {alert.status}
-                                  </span>
-                                </div>
-                              </div>
-                            </AnimatedCard>
-                          )
-                        })}
-                      </div>
-                    </div>
+          {/* Alerts Tab */}
+          {activeTab === 'alerts' && (
+            <FadeIn>
+              <div className="space-y-6">
+                <div className="flex items-center space-x-4">
+                  <div className="relative flex-1">
+                    <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <Input
+                      placeholder="Search alerts..."
+                      value={searchTerm}
+                      onChange={(e) => setSearchTerm(e.target.value)}
+                      className="pl-10"
+                    />
                   </div>
-                </FadeIn>
-              )}
+                  <Button variant="outline">
+                    <Filter className="h-4 w-4 mr-2" />
+                    Filter
+                  </Button>
+                </div>
 
-              {/* Users Tab */}
-              {activeTab === 'users' && (
-                <FadeIn>
-                  <div className="space-y-6">
-                    <div className="flex items-center space-x-4">
-                      <div className="relative flex-1">
-                        <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-white/40" />
-                        <input
-                          placeholder="Search users..."
-                          value={searchTerm}
-                          onChange={(e) => setSearchTerm(e.target.value)}
-                          className="w-full pl-10 pr-4 py-3 bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-white/20 focus:border-white/30 transition-all duration-300"
-                          style={{fontFamily: 'Space Grotesk, sans-serif'}}
-                        />
-                      </div>
-                      <MagneticButton>
-                        <button className="flex items-center gap-2 px-4 py-3 bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl text-white/70 hover:bg-white/10 hover:text-white transition-all duration-300" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
-                          <Filter className="h-4 w-4" />
-                          Filter
-                        </button>
-                      </MagneticButton>
-                    </div>
-
-                    <div className="space-y-4">
-                      {filteredUsers.map((user, index) => (
-                        <AnimatedCard key={user.id} delay={0.1 * index}>
-                          <div className="p-6 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10">
-                            <div className="flex items-center justify-between">
-                              <div className="flex-1">
-                                <div className="flex items-center space-x-3 mb-2">
-                                  <p className="font-medium text-white text-lg" style={{fontFamily: 'Space Grotesk, sans-serif'}}>{user.email}</p>
-                                  <span className={cn(
-                                    "px-3 py-1 rounded-full text-xs font-medium backdrop-blur-sm border",
-                                    user.status === 'active' 
-                                      ? "bg-green-500/20 text-green-400 border-green-500/30"
-                                      : user.status === 'inactive'
-                                      ? "bg-yellow-500/20 text-yellow-400 border-yellow-500/30"
-                                      : "bg-red-500/20 text-red-400 border-red-500/30"
-                                  )} style={{fontFamily: 'Space Grotesk, sans-serif'}}>
-                                    {user.status}
-                                  </span>
-                                </div>
-                                <div className="flex items-center space-x-6 text-sm text-white/60">
-                                  <span style={{fontFamily: 'Space Grotesk, sans-serif'}}>Joined: {format(new Date(user.created_at), 'MMM d, yyyy')}</span>
-                                  {user.last_sign_in_at && (
-                                    <span style={{fontFamily: 'Space Grotesk, sans-serif'}}>Last seen: {format(new Date(user.last_sign_in_at), 'MMM d, yyyy')}</span>
-                                  )}
-                                  <span style={{fontFamily: 'Space Grotesk, sans-serif'}}>{user.will_count} wills</span>
-                                  <span style={{fontFamily: 'Space Grotesk, sans-serif'}}>{user.contact_count} contacts</span>
-                                </div>
-                              </div>
-                              <div className="flex items-center space-x-3">
-                                {user.status !== 'suspended' && (
-                                  <MagneticButton>
-                                    <button
-                                      onClick={() => suspendUser(user.id)}
-                                      className="flex items-center gap-2 px-4 py-2 bg-red-500/20 backdrop-blur-sm border border-red-500/30 rounded-lg text-red-400 hover:bg-red-500/30 transition-all duration-300 text-sm"
-                                      style={{fontFamily: 'Space Grotesk, sans-serif'}}
-                                    >
-                                      <Ban className="h-3 w-3" />
-                                      Suspend
-                                    </button>
-                                  </MagneticButton>
-                                )}
-                                <MagneticButton>
-                                  <button className="p-2 text-white/60 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-300">
-                                    <MoreHorizontal className="h-4 w-4" />
-                                  </button>
-                                </MagneticButton>
-                              </div>
+                <div className="space-y-3">
+                  {filteredAlerts.map((alert) => {
+                    const AlertIcon = getAlertIcon(alert.type)
+                    return (
+                      <div key={alert.id} className="bg-muted/50 rounded-lg p-4">
+                        <div className="flex items-start space-x-3">
+                          <AlertIcon className="h-5 w-5 text-destructive mt-0.5" />
+                          <div className="flex-1">
+                            <div className="flex items-center space-x-2 mb-2">
+                              <p className="font-medium text-foreground capitalize">
+                                {alert.type.replace('_', ' ')}
+                              </p>
+                              <span className={cn(
+                                "px-2 py-1 rounded-full text-xs font-medium",
+                                getStatusColor(alert.status)
+                              )}>
+                                {alert.status}
+                              </span>
+                            </div>
+                            <p className="text-sm text-muted-foreground mb-2">
+                              {alert.message}
+                            </p>
+                            <div className="flex items-center space-x-4 text-xs text-muted-foreground">
+                              <span>User: {alert.user_email}</span>
+                              <span>Created: {format(new Date(alert.created_at), 'PPp')}</span>
                             </div>
                           </div>
-                        </AnimatedCard>
-                      ))}
-                    </div>
-                  </div>
-                </FadeIn>
-              )}
-
-              {/* Alerts Tab */}
-              {activeTab === 'alerts' && (
-                <FadeIn>
-                  <div className="space-y-6">
-                    <div className="flex items-center space-x-4">
-                      <div className="relative flex-1">
-                        <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-white/40" />
-                        <input
-                          placeholder="Search alerts..."
-                          value={searchTerm}
-                          onChange={(e) => setSearchTerm(e.target.value)}
-                          className="w-full pl-10 pr-4 py-3 bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-white/20 focus:border-white/30 transition-all duration-300"
-                          style={{fontFamily: 'Space Grotesk, sans-serif'}}
-                        />
+                          <div className="flex items-center space-x-2">
+                            {alert.status === 'pending' && (
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => resolveAlert(alert.id)}
+                              >
+                                <CheckCircle className="h-3 w-3 mr-1" />
+                                Resolve
+                              </Button>
+                            )}
+                            <Button variant="ghost" size="sm">
+                              <MoreHorizontal className="h-4 w-4" />
+                            </Button>
+                          </div>
+                        </div>
                       </div>
-                      <MagneticButton>
-                        <button className="flex items-center gap-2 px-4 py-3 bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl text-white/70 hover:bg-white/10 hover:text-white transition-all duration-300" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
-                          <Filter className="h-4 w-4" />
-                          Filter
-                        </button>
-                      </MagneticButton>
-                    </div>
-
-                    <div className="space-y-4">
-                      {filteredAlerts.map((alert, index) => {
-                        const AlertIcon = getAlertIcon(alert.type)
-                        return (
-                          <AnimatedCard key={alert.id} delay={0.1 * index}>
-                            <div className="p-6 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10">
-                              <div className="flex items-start space-x-4">
-                                <div className="p-2 bg-red-500/20 rounded-lg backdrop-blur-sm">
-                                  <AlertIcon className="h-5 w-5 text-red-400" />
-                                </div>
-                                <div className="flex-1">
-                                  <div className="flex items-center space-x-3 mb-3">
-                                    <p className="font-medium text-white capitalize text-lg" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
-                                      {alert.type.replace('_', ' ')}
-                                    </p>
-                                    <span className={cn(
-                                      "px-3 py-1 rounded-full text-xs font-medium backdrop-blur-sm border",
-                                      alert.status === 'resolved' 
-                                        ? "bg-green-500/20 text-green-400 border-green-500/30"
-                                        : "bg-orange-500/20 text-orange-400 border-orange-500/30"
-                                    )} style={{fontFamily: 'Space Grotesk, sans-serif'}}>
-                                      {alert.status}
-                                    </span>
-                                  </div>
-                                  <p className="text-sm text-white/80 mb-3" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
-                                    {alert.message}
-                                  </p>
-                                  <div className="flex items-center space-x-6 text-xs text-white/60">
-                                    <span style={{fontFamily: 'Space Grotesk, sans-serif'}}>User: {alert.user_email}</span>
-                                    <span style={{fontFamily: 'Space Grotesk, sans-serif'}}>Created: {format(new Date(alert.created_at), 'PPp')}</span>
-                                  </div>
-                                </div>
-                                <div className="flex items-center space-x-3">
-                                  {alert.status === 'pending' && (
-                                    <MagneticButton>
-                                      <button
-                                        onClick={() => resolveAlert(alert.id)}
-                                        className="flex items-center gap-2 px-4 py-2 bg-green-500/20 backdrop-blur-sm border border-green-500/30 rounded-lg text-green-400 hover:bg-green-500/30 transition-all duration-300 text-sm"
-                                        style={{fontFamily: 'Space Grotesk, sans-serif'}}
-                                      >
-                                        <CheckCircle className="h-3 w-3" />
-                                        Resolve
-                                      </button>
-                                    </MagneticButton>
-                                  )}
-                                  <MagneticButton>
-                                    <button className="p-2 text-white/60 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-300">
-                                      <MoreHorizontal className="h-4 w-4" />
-                                    </button>
-                                  </MagneticButton>
-                                </div>
-                              </div>
-                            </div>
-                          </AnimatedCard>
-                        )
-                      })}
-                    </div>
-                  </div>
-                </FadeIn>
-              )}
-            </div>
-          </div>
-        </AnimatedCard>
+                    )
+                  })}
+                </div>
+              </div>
+            </FadeIn>
+          )}
+        </div>
       </div>
     </div>
   )

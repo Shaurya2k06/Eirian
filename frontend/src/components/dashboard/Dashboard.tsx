@@ -4,15 +4,6 @@ import { useAuth } from '@/contexts/AuthContext'
 import { supabase } from '@/lib/supabase'
 import { cn } from '@/lib/utils'
 import { format } from 'date-fns'
-import { 
-  Shimmer, 
-  SparkleEffect, 
-  WaveEffect, 
-  OrbitingElements, 
-  MagneticButton, 
-  AnimatedCard, 
-  Typewriter 
-} from '@/components/magicui/animated-components'
 
 interface DashboardStats {
   totalWills: number
@@ -30,7 +21,12 @@ interface Will {
   updated_at: string
 }
 
-export function Dashboard({ onNavigate }: { onNavigate: (view: 'will-editor' | 'emergency-contacts' | 'will-list', data?: any) => void }) {
+interface DashboardProps {
+  onNavigate: (view: 'will-editor' | 'emergency-contacts' | 'will-list', data?: any) => void
+  className?: string
+}
+
+export function Dashboard({ onNavigate, className }: DashboardProps) {
   const { user } = useAuth()
   const [stats, setStats] = useState<DashboardStats>({
     totalWills: 0,
@@ -111,357 +107,235 @@ export function Dashboard({ onNavigate }: { onNavigate: (view: 'will-editor' | '
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-zinc-950 via-black to-zinc-950 text-foreground overflow-hidden relative" style={{background: '#0a0a0a'}}>
-        <div className="absolute inset-0" style={{background: '#0a0a0a'}}>
-          <div className="absolute inset-0 opacity-20">
-            <div className="absolute inset-0" style={{
-              backgroundImage: `radial-gradient(circle at 25% 25%, rgba(255,255,255,0.1) 1px, transparent 1px)`,
-              backgroundSize: '60px 60px'
-            }} />
-          </div>
-        </div>
-        
-        <div className="flex items-center justify-center min-h-screen relative z-10">
-          <div className="text-center">
-            <OrbitingElements radius={40} duration={8}>
-              <div className="animate-spin rounded-full h-12 w-12 border-2 border-white/20 border-t-white mx-auto mb-6"></div>
-            </OrbitingElements>
-            <p className="text-white/70 text-lg" style={{fontFamily: 'Space Grotesk, sans-serif'}}>Loading dashboard...</p>
-          </div>
+      <div className={cn("flex items-center justify-center p-8", className)}>
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-4"></div>
+          <p className="text-muted-foreground">Loading dashboard...</p>
         </div>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-zinc-950 via-black to-zinc-950 text-foreground overflow-hidden relative" style={{background: '#0a0a0a'}}>
-      {/* Background Effects */}
-      <div className="absolute inset-0" style={{background: '#0a0a0a'}}>
-        <div className="absolute inset-0 opacity-20">
-          <div className="absolute inset-0" style={{
-            backgroundImage: `radial-gradient(circle at 25% 25%, rgba(255,255,255,0.1) 1px, transparent 1px)`,
-            backgroundSize: '60px 60px'
-          }} />
-        </div>
-        
-        {/* Animated orbs */}
-        <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-white/5 rounded-full blur-3xl animate-pulse-subtle"></div>
-        <div className="absolute bottom-1/3 left-1/4 w-80 h-80 bg-white/3 rounded-full blur-3xl animate-pulse-subtle" style={{animationDelay: '3s'}}></div>
+    <div className={cn("max-w-6xl mx-auto", className)}>
+      {/* Welcome Section */}
+      <div className="mb-8">
+        <h1 className="text-3xl font-bold text-foreground">Welcome back!</h1>
+        <p className="text-muted-foreground mt-2">
+          Manage your digital will and emergency contacts securely.
+        </p>
       </div>
 
-      <div className="max-w-7xl mx-auto relative z-10 p-6">
-        {/* Welcome Section */}
-        <AnimatedCard delay={0.1}>
-          <div className="mb-12 text-center">
-            <SparkleEffect count={15} />
-            <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-white/10 mb-6 backdrop-blur-sm">
-              <OrbitingElements radius={30} duration={10}>
-                <HiShieldCheck className="h-10 w-10 text-white" />
-              </OrbitingElements>
+      {/* Stats Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div className="bg-card rounded-lg border p-6 shadow-sm">
+          <div className="flex items-center">
+            <div className="p-2 bg-primary/10 rounded-lg">
+              <HiDocumentText className="h-6 w-6 text-primary" />
             </div>
-            <h1 className="text-6xl md:text-7xl font-extralight mb-8 tracking-wide text-white relative z-10" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
-              <Shimmer>
-                <span>Welcome </span>
-                <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
-                  <Typewriter 
-                    text="Back"
-                    delay={1}
-                    speed={150}
-                  />
-                </span>
-              </Shimmer>
-            </h1>
-            <p className="text-white/60 max-w-3xl mx-auto leading-relaxed text-xl" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
-              <Typewriter 
-                text="Manage your digital will and emergency contacts securely."
-                delay={2}
-                speed={30}
-              />
+            <div className="ml-4">
+              <p className="text-sm text-muted-foreground">Total Wills</p>
+              <p className="text-2xl font-semibold text-foreground">{stats.totalWills}</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-card rounded-lg border p-6 shadow-sm">
+          <div className="flex items-center">
+            <div className="p-2 bg-primary/10 rounded-lg">
+              <HiUsers className="h-6 w-6 text-primary" />
+            </div>
+            <div className="ml-4">
+              <p className="text-sm text-muted-foreground">Emergency Contacts</p>
+              <p className="text-2xl font-semibold text-foreground">{stats.totalContacts}</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-card rounded-lg border p-6 shadow-sm">
+          <div className="flex items-center">
+            <div className="p-2 bg-primary/10 rounded-lg">
+              <HiShieldCheck className="h-6 w-6 text-primary" />
+            </div>
+            <div className="ml-4">
+              <p className="text-sm text-muted-foreground">Security Status</p>
+              <p className="text-2xl font-semibold text-foreground">Protected</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-card rounded-lg border p-6 shadow-sm">
+          <div className="flex items-center">
+            <div className={cn(
+              "p-2 rounded-lg",
+              stats.inactivityDays > 25 ? "bg-destructive/10" : "bg-primary/10"
+            )}>
+              <HiClock className={cn(
+                "h-6 w-6",
+                stats.inactivityDays > 25 ? "text-destructive" : "text-primary"
+              )} />
+            </div>
+            <div className="ml-4">
+              <p className="text-sm text-muted-foreground">Days Inactive</p>
+              <p className={cn(
+                "text-2xl font-semibold",
+                stats.inactivityDays > 25 ? "text-destructive" : "text-foreground"
+              )}>
+                {stats.inactivityDays}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Quick Actions */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+        <div className="bg-card rounded-lg border p-6 shadow-sm">
+          <h2 className="text-xl font-semibold text-foreground mb-4">Quick Actions</h2>
+          <div className="space-y-3">
+            <button
+              onClick={() => onNavigate('will-editor')}
+              className="w-full flex items-center justify-between p-4 bg-primary/5 border border-primary/20 rounded-lg hover:bg-primary/10 transition-colors"
+            >
+              <div className="flex items-center">
+                <HiPlus className="h-5 w-5 text-primary mr-3" />
+                <span className="font-medium text-foreground">Create New Will</span>
+              </div>
+              <span className="text-sm text-muted-foreground">Start writing</span>
+            </button>
+
+            <button
+              onClick={() => onNavigate('emergency-contacts')}
+              className="w-full flex items-center justify-between p-4 bg-secondary/50 border border-border rounded-lg hover:bg-secondary/70 transition-colors"
+            >
+              <div className="flex items-center">
+                <HiUsers className="h-5 w-5 text-foreground mr-3" />
+                <span className="font-medium text-foreground">Manage Contacts</span>
+              </div>
+              <span className="text-sm text-muted-foreground">Add or edit</span>
+            </button>
+
+            <button
+              onClick={() => onNavigate('will-list')}
+              className="w-full flex items-center justify-between p-4 bg-secondary/50 border border-border rounded-lg hover:bg-secondary/70 transition-colors"
+            >
+              <div className="flex items-center">
+                <HiDocumentText className="h-5 w-5 text-foreground mr-3" />
+                <span className="font-medium text-foreground">View All Wills</span>
+              </div>
+              <span className="text-sm text-muted-foreground">Browse library</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="bg-card rounded-lg border p-6 shadow-sm">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-xl font-semibold text-foreground">Recent Wills</h2>
+            <button
+              onClick={() => onNavigate('will-list')}
+              className="text-sm text-primary hover:text-primary/80"
+            >
+              View all
+            </button>
+          </div>
+
+          {recentWills.length === 0 ? (
+            <div className="text-center py-8">
+              <HiDocumentText className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+              <p className="text-muted-foreground">No wills created yet</p>
+              <button
+                onClick={() => onNavigate('will-editor')}
+                className="text-sm text-primary hover:text-primary/80 mt-2"
+              >
+                Create your first will
+              </button>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {recentWills.map((will) => (
+                <div
+                  key={will.id}
+                  className="flex items-center justify-between p-4 border border-border rounded-lg hover:bg-muted/50 transition-colors"
+                >
+                  <div className="flex-1 min-w-0">
+                    <h4 className="font-medium text-foreground truncate">{will.title}</h4>
+                    <p className="text-sm text-muted-foreground mt-1">
+                      {truncateContent(will.content)}
+                    </p>
+                    <div className="flex items-center space-x-3 mt-2">
+                      <span className="text-xs text-muted-foreground">
+                        Updated {format(new Date(will.updated_at), 'MMM d, yyyy')}
+                      </span>
+                      {will.is_encrypted && (
+                        <div className="flex items-center text-xs text-primary">
+                          <HiShieldCheck className="h-3 w-3 mr-1" />
+                          Encrypted
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                  <div className="flex items-center space-x-2 ml-4">
+                    <button
+                      onClick={() => onNavigate('will-editor', { willId: will.id, readOnly: true })}
+                      className="text-muted-foreground hover:text-foreground p-1"
+                      title="View Will"
+                    >
+                      <HiEye className="h-4 w-4" />
+                    </button>
+                    <button
+                      onClick={() => onNavigate('will-editor', { willId: will.id })}
+                      className="text-muted-foreground hover:text-foreground p-1"
+                      title="HiPencil Will"
+                    >
+                      <HiPencil className="h-4 w-4" />
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Activity Status */}
+      <div className="bg-card rounded-lg border p-6 shadow-sm">
+        <h2 className="text-xl font-semibold text-foreground mb-4">Activity Status</h2>
+        <div className="flex items-center justify-between">
+          <div>
+            <p className="text-muted-foreground">
+              Last active: {stats.lastActive 
+                ? format(new Date(stats.lastActive), 'PPP')
+                : 'Never'
+              }
+            </p>
+            <p className="text-sm text-muted-foreground mt-1">
+              Your account will trigger emergency protocols after 30 days of inactivity
             </p>
           </div>
-        </AnimatedCard>
-
-        {/* Stats Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-          <AnimatedCard delay={0.2}>
-            <div className="p-6 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10 relative overflow-hidden">
-              <SparkleEffect count={3} />
-              <div className="flex items-center relative z-10">
-                <div className="p-3 bg-white/10 rounded-xl backdrop-blur-sm">
-                  <OrbitingElements radius={15} duration={6}>
-                    <HiDocumentText className="h-6 w-6 text-white" />
-                  </OrbitingElements>
-                </div>
-                <div className="ml-4">
-                  <p className="text-sm text-white/60" style={{fontFamily: 'Space Grotesk, sans-serif'}}>Total Wills</p>
-                  <p className="text-3xl font-light text-white" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
-                    <Shimmer>{stats.totalWills}</Shimmer>
-                  </p>
-                </div>
-              </div>
-            </div>
-          </AnimatedCard>
-
-          <AnimatedCard delay={0.3}>
-            <div className="p-6 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10 relative overflow-hidden">
-              <SparkleEffect count={3} />
-              <div className="flex items-center relative z-10">
-                <div className="p-3 bg-white/10 rounded-xl backdrop-blur-sm">
-                  <OrbitingElements radius={15} duration={8}>
-                    <HiUsers className="h-6 w-6 text-white" />
-                  </OrbitingElements>
-                </div>
-                <div className="ml-4">
-                  <p className="text-sm text-white/60" style={{fontFamily: 'Space Grotesk, sans-serif'}}>Emergency Contacts</p>
-                  <p className="text-3xl font-light text-white" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
-                    <Shimmer>{stats.totalContacts}</Shimmer>
-                  </p>
-                </div>
-              </div>
-            </div>
-          </AnimatedCard>
-
-          <AnimatedCard delay={0.4}>
-            <div className="p-6 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10 relative overflow-hidden">
-              <SparkleEffect count={3} />
-              <div className="flex items-center relative z-10">
-                <div className="p-3 bg-green-500/20 rounded-xl backdrop-blur-sm">
-                  <OrbitingElements radius={15} duration={10}>
-                    <HiShieldCheck className="h-6 w-6 text-green-400" />
-                  </OrbitingElements>
-                </div>
-                <div className="ml-4">
-                  <p className="text-sm text-white/60" style={{fontFamily: 'Space Grotesk, sans-serif'}}>Security Status</p>
-                  <p className="text-lg font-light text-green-400" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
-                    <Shimmer>Protected</Shimmer>
-                  </p>
-                </div>
-              </div>
-            </div>
-          </AnimatedCard>
-
-          <AnimatedCard delay={0.5}>
-            <div className="p-6 bg-white/5 backdrop-blur-sm rounded-xl border border-white/10 relative overflow-hidden">
-              <SparkleEffect count={3} />
-              <div className="flex items-center relative z-10">
-                <div className={cn(
-                  "p-3 rounded-xl backdrop-blur-sm",
-                  stats.inactivityDays > 25 ? "bg-red-500/20" : "bg-blue-500/20"
-                )}>
-                  <OrbitingElements radius={15} duration={12}>
-                    <HiClock className={cn(
-                      "h-6 w-6",
-                      stats.inactivityDays > 25 ? "text-red-400" : "text-blue-400"
-                    )} />
-                  </OrbitingElements>
-                </div>
-                <div className="ml-4">
-                  <p className="text-sm text-white/60" style={{fontFamily: 'Space Grotesk, sans-serif'}}>Days Inactive</p>
-                  <p className={cn(
-                    "text-3xl font-light",
-                    stats.inactivityDays > 25 ? "text-red-400" : "text-blue-400"
-                  )} style={{fontFamily: 'Space Grotesk, sans-serif'}}>
-                    <Shimmer>{stats.inactivityDays}</Shimmer>
-                  </p>
-                </div>
-              </div>
-            </div>
-          </AnimatedCard>
-        </div>
-
-        {/* Quick Actions & Recent Wills */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
-          <AnimatedCard delay={0.6}>
-            <div className="p-8 bg-white/5 backdrop-blur-lg rounded-2xl relative overflow-hidden">
-              <WaveEffect />
-              <div className="relative z-10">
-                <h2 className="text-3xl font-light text-white mb-8" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
-                  <Shimmer>Quick Actions</Shimmer>
-                </h2>
-                <div className="space-y-4">
-                  <MagneticButton>
-                    <button
-                      onClick={() => onNavigate('will-editor')}
-                      className="w-full flex items-center justify-between p-6 bg-white/10 backdrop-blur-sm border border-white/10 rounded-xl hover:bg-white/15 hover:border-white/20 transition-all duration-300"
-                    >
-                      <div className="flex items-center">
-                        <div className="p-2 bg-blue-500/20 rounded-lg mr-4">
-                          <HiPlus className="h-5 w-5 text-blue-400" />
-                        </div>
-                        <span className="font-medium text-white text-lg" style={{fontFamily: 'Space Grotesk, sans-serif'}}>Create New Will</span>
-                      </div>
-                      <span className="text-sm text-white/60" style={{fontFamily: 'Space Grotesk, sans-serif'}}>Start writing</span>
-                    </button>
-                  </MagneticButton>
-
-                  <MagneticButton>
-                    <button
-                      onClick={() => onNavigate('emergency-contacts')}
-                      className="w-full flex items-center justify-between p-6 bg-white/10 backdrop-blur-sm border border-white/10 rounded-xl hover:bg-white/15 hover:border-white/20 transition-all duration-300"
-                    >
-                      <div className="flex items-center">
-                        <div className="p-2 bg-green-500/20 rounded-lg mr-4">
-                          <HiUsers className="h-5 w-5 text-green-400" />
-                        </div>
-                        <span className="font-medium text-white text-lg" style={{fontFamily: 'Space Grotesk, sans-serif'}}>Manage Contacts</span>
-                      </div>
-                      <span className="text-sm text-white/60" style={{fontFamily: 'Space Grotesk, sans-serif'}}>Add or edit</span>
-                    </button>
-                  </MagneticButton>
-
-                  <MagneticButton>
-                    <button
-                      onClick={() => onNavigate('will-list')}
-                      className="w-full flex items-center justify-between p-6 bg-white/10 backdrop-blur-sm border border-white/10 rounded-xl hover:bg-white/15 hover:border-white/20 transition-all duration-300"
-                    >
-                      <div className="flex items-center">
-                        <div className="p-2 bg-purple-500/20 rounded-lg mr-4">
-                          <HiDocumentText className="h-5 w-5 text-purple-400" />
-                        </div>
-                        <span className="font-medium text-white text-lg" style={{fontFamily: 'Space Grotesk, sans-serif'}}>View All Wills</span>
-                      </div>
-                      <span className="text-sm text-white/60" style={{fontFamily: 'Space Grotesk, sans-serif'}}>Browse library</span>
-                    </button>
-                  </MagneticButton>
-                </div>
-              </div>
-            </div>
-          </AnimatedCard>
-
-          <AnimatedCard delay={0.7}>
-            <div className="p-8 bg-white/5 backdrop-blur-lg rounded-2xl relative overflow-hidden">
-              <WaveEffect />
-              <div className="relative z-10">
-                <div className="flex items-center justify-between mb-8">
-                  <h2 className="text-3xl font-light text-white" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
-                    <Shimmer>Recent Wills</Shimmer>
-                  </h2>
-                  <MagneticButton>
-                    <button
-                      onClick={() => onNavigate('will-list')}
-                      className="text-sm text-blue-400 hover:text-blue-300 transition-colors"
-                      style={{fontFamily: 'Space Grotesk, sans-serif'}}
-                    >
-                      View all
-                    </button>
-                  </MagneticButton>
-                </div>
-
-                {recentWills.length === 0 ? (
-                  <div className="text-center py-12">
-                    <OrbitingElements radius={30} duration={10}>
-                      <HiDocumentText className="h-12 w-12 text-white/40 mx-auto mb-6" />
-                    </OrbitingElements>
-                    <p className="text-white/60 text-lg mb-4" style={{fontFamily: 'Space Grotesk, sans-serif'}}>No wills created yet</p>
-                    <MagneticButton>
-                      <button
-                        onClick={() => onNavigate('will-editor')}
-                        className="text-sm text-blue-400 hover:text-blue-300 transition-colors"
-                        style={{fontFamily: 'Space Grotesk, sans-serif'}}
-                      >
-                        Create your first will
-                      </button>
-                    </MagneticButton>
-                  </div>
-                ) : (
-                  <div className="space-y-4">
-                    {recentWills.map((will, index) => (
-                      <AnimatedCard key={will.id} delay={0.1 * index}>
-                        <div className="flex items-center justify-between p-6 bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl hover:bg-white/10 hover:border-white/20 transition-all duration-300">
-                          <div className="flex-1 min-w-0">
-                            <h4 className="font-medium text-white truncate text-lg mb-2" style={{fontFamily: 'Space Grotesk, sans-serif'}}>{will.title}</h4>
-                            <p className="text-sm text-white/60 mb-3" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
-                              {truncateContent(will.content)}
-                            </p>
-                            <div className="flex items-center space-x-4">
-                              <span className="text-xs text-white/50" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
-                                Updated {format(new Date(will.updated_at), 'MMM d, yyyy')}
-                              </span>
-                              {will.is_encrypted && (
-                                <span className="inline-flex items-center px-2 py-1 bg-green-500/20 text-green-400 text-xs rounded-full border border-green-500/30">
-                                  <HiShieldCheck className="h-3 w-3 mr-1" />
-                                  Encrypted
-                                </span>
-                              )}
-                            </div>
-                          </div>
-                          <div className="flex items-center space-x-3 ml-4">
-                            <MagneticButton>
-                              <button
-                                onClick={() => onNavigate('will-editor', { willId: will.id, readOnly: true })}
-                                className="p-3 text-white/60 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-300"
-                                title="View Will"
-                              >
-                                <HiEye className="h-4 w-4" />
-                              </button>
-                            </MagneticButton>
-                            <MagneticButton>
-                              <button
-                                onClick={() => onNavigate('will-editor', { willId: will.id })}
-                                className="p-3 text-white/60 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-300"
-                                title="Edit Will"
-                              >
-                                <HiPencil className="h-4 w-4" />
-                              </button>
-                            </MagneticButton>
-                          </div>
-                        </div>
-                      </AnimatedCard>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-          </AnimatedCard>
-        </div>
-
-        {/* Activity Status */}
-        <AnimatedCard delay={0.8}>
-          <div className="p-8 bg-white/5 backdrop-blur-lg rounded-2xl relative overflow-hidden">
-            <WaveEffect />
-            <div className="relative z-10">
-              <h2 className="text-3xl font-light text-white mb-8" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
-                <Shimmer>Activity Status</Shimmer>
-              </h2>
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-white/70 text-lg mb-2" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
-                    Last active: {stats.lastActive 
-                      ? format(new Date(stats.lastActive), 'PPP')
-                      : 'Never'
-                    }
-                  </p>
-                  <p className="text-sm text-white/50" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
-                    Your account will trigger emergency protocols after 30 days of inactivity
-                  </p>
-                </div>
-                <div className="flex items-center">
-                  <div className={cn(
-                    "h-4 w-4 rounded-full mr-3 animate-pulse-subtle",
-                    stats.inactivityDays > 25 ? "bg-red-400" : 
-                    stats.inactivityDays > 20 ? "bg-yellow-400" : "bg-green-400"
-                  )} />
-                  <span className={cn(
-                    "text-lg font-medium",
-                    stats.inactivityDays > 25 ? "text-red-400" : 
-                    stats.inactivityDays > 20 ? "text-yellow-400" : "text-green-400"
-                  )} style={{fontFamily: 'Space Grotesk, sans-serif'}}>
-                    {stats.inactivityDays > 25 ? 'Warning' : 
-                     stats.inactivityDays > 20 ? 'Caution' : 'Active'}
-                  </span>
-                </div>
-              </div>
-              {stats.inactivityDays > 25 && (
-                <div className="mt-6 p-4 bg-red-500/20 border border-red-500/30 rounded-xl backdrop-blur-sm">
-                  <p className="text-red-400 text-sm" style={{fontFamily: 'Space Grotesk, sans-serif'}}>
-                    Your account has been inactive for {stats.inactivityDays} days. 
-                    Emergency protocols may be triggered soon.
-                  </p>
-                </div>
-              )}
-            </div>
+          <div className="flex items-center">
+            <div className={cn(
+              "h-3 w-3 rounded-full mr-2",
+              stats.inactivityDays > 25 ? "bg-destructive" : 
+              stats.inactivityDays > 20 ? "bg-yellow-500" : "bg-primary"
+            )} />
+            <span className={cn(
+              "text-sm font-medium",
+              stats.inactivityDays > 25 ? "text-destructive" : 
+              stats.inactivityDays > 20 ? "text-yellow-600" : "text-primary"
+            )}>
+              {stats.inactivityDays > 25 ? 'Warning' : 
+               stats.inactivityDays > 20 ? 'Caution' : 'Active'}
+            </span>
           </div>
-        </AnimatedCard>
+        </div>
+        {stats.inactivityDays > 25 && (
+          <div className="mt-4 p-3 bg-destructive/10 border border-destructive/20 rounded-md">
+            <p className="text-destructive text-sm">
+              Your account has been inactive for {stats.inactivityDays} days. 
+              Emergency protocols may be triggered soon.
+            </p>
+          </div>
+        )}
       </div>
     </div>
   )
